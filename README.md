@@ -4,6 +4,10 @@
 
 # Zane’s File Explorer
 
+<a href="https://github.com/BolognaPaste/Zane-s-File-Explorer/releases/latest">
+  <img src="docs/images/download.svg" alt="Download the latest release for Windows x64" width="260" height="48">
+</a>
+
 **Two folders. One window.**<br>
 Browse a project on the left, preview its artwork on the right, and move files between them.
 
