@@ -1,82 +1,124 @@
-# Zane's File Explorer
+<div align="center">
 
-A Windows file manager with two independent file displays in one window. The blue address bar marks the source. Select a file and use **Copy Files** or **Move** to send it to the other pane. Click either pane or press **Tab** to switch sides.
+<img src="src-tauri/icons/128x128.png" alt="" width="76" height="76">
 
-The default layout uses compact rows, folder tabs at the bottom and a draggable divider. Double-click the divider to reset it. Open **Layout → Navigation pane** for the folder tree, or **Layout → Link navigation** to follow matching subfolders. Drag folders to the Favorites bar to pin them.
+# Zane’s File Explorer
 
-The arrow next to each address opens that tab’s history. The arrow pointing across the divider opens the same folder on the other side. In wider panes, the bottom-right buttons switch between Details and thumbnails. The search box’s filter button adds file types, dates or size limits.
+**Two folders. One window.**<br>
+Browse a project on the left, preview its artwork on the right, and move files between them.
 
-## Download
+![Windows x64](https://img.shields.io/badge/Windows-x64-2774D8?style=flat-square)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-43559F?style=flat-square)
+![Qt 6 Widgets](https://img.shields.io/badge/Qt_6-Widgets-148266?style=flat-square)
 
-The current Windows build is native x64 C++20 with Qt 6 Widgets. Run `out\ZanesExplorer\ZanesExplorer.exe` from the deployed folder or use `out\ZanesExplorer-Setup-x64.exe`. Keep the DLLs and plugin folders beside the executable. Older GitHub releases use Tauri.
+[Get started](#build-on-windows)  ·  [Shortcuts](#keyboard-shortcuts)  ·  [Migrate settings](docs/MIGRATION.md)  ·  [Test results](NATIVE-TESTS.md)
 
-The locally built installer is unsigned.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/explorer-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/explorer-light.png">
+  <img src="docs/images/explorer-dark.png" width="100%" alt="Zane’s File Explorer with an expanded Artwork folder and a selected PDF on the left, and nine landscape thumbnails on the right">
+</picture>
 
-## Features
+<sub>Native Windows app with sample project files · <a href="docs/images/explorer-dark.png">Dark view</a> · <a href="docs/images/explorer-light.png">Light view</a></sub>
 
-- **Two panes with tabs.** Copy or move between them with F5 and F6, or drag and drop.
-- **This PC in either pane.** Click the Home icon, choose This PC in Quick access, or type `This PC` in the address field. Browse drives, quick access and recent files with the other pane still visible. Use Back to return to the previous folder. When copying toward This PC, choose a specific destination folder.
-- **Inline folder trees.** Click a folder arrow to expand or collapse subfolders beneath it. Click a child name to navigate, or middle-click it to open a background tab. In Details, Right and Left expand and collapse the focused folder.
-- **Fast.** Folder scans, thumbnail loading and transfers use separate worker pools.
-- **Type to find.** Start typing to jump to a file, or filter the folder from the search box. Press Enter to search subfolders too.
-- **Rename in place** with F2, or rename many files at once with find and replace and numbering.
-- **Undo and redo** (Ctrl+Z / Ctrl+Y) for eligible creations, renames, moves, copies and recoverable deletes. Session history excludes overwritten destinations, merged folders and permanent deletion.
-- **Drag files out** into other apps, such as a browser, chat or email.
-- **Big copies show progress**, with time left and a Cancel button.
-- **Thumbnails and previews** for images, video, audio, PDFs, text and Markdown.
-- **Remembers things.** Your tabs, and each folder's sort order and view.
-- **Appearance.** Light, dark, Windows system colors, and a space palette. Right-click a column heading to customize Details view.
-- **Tabs.** Drag to reorder, or right-click a tab to rename, color, lock or save a group.
-- **Photo details.** Hover for a preview and available camera metadata, or choose Slideshow.
-- **Media grid.** Album folders, songs, pictures and videos display local artwork or previews. Media-heavy folders open as a grid automatically. Press **Ctrl+Shift+2** for large thumbnails, **Ctrl+Shift+6** for Details or use **View → Automatic media view** to restore detection.
-- **Tools.** Find duplicate files, review changes between two folders, save searches and organize references into collections.
-- **Clipboard.** Cut and copy file paths as Windows file selections. Settings lets you switch off the default transfer queue.
+</div>
 
-Find shortcuts in **Settings → Keyboard and mouse** and assign additional ones under **Settings → Customize**. See the [feature comparison and limitations](FEATURES.md).
+## Start with two folders
 
+1. **Pick a destination.** Click the right pane and use the home icon to open **This PC**. Choose a drive or a Quick access folder. The left pane stays where you left it.
+2. **Select your files.** Click the left pane. The blue address bar marks the source. Expand a folder with its arrow to see the tree directly beneath it.
+3. **Send them across.** Press <kbd>F5</kbd> to copy or <kbd>F6</kbd> to move. Press <kbd>Tab</kbd> to switch sides and inspect the result.
 
-## Building the native application
+> [!TIP]
+> Drag the divider to give one side more room. Double-click it to return to an even split. The arrow pointing across the divider opens the current folder on the other side.
 
-Use x64 Windows with Visual Studio 2022 Build Tools, the C++ desktop workload, CMake, the Windows SDK and NSIS. The setup script uses winget for missing build tools and a local Python environment for the Qt SDK. Install the Python 3 launcher first if you need the SDK download.
+## Make the workspace yours
+
+| When you want to… | Try this |
+| --- | --- |
+| **Sort a photo shoot** | Switch one pane to thumbnails. Hover for available camera details or open the preview pane for a closer look. Album folders can display local cover art. |
+| **Keep a project together** | Drag folders onto the Favorites bar. Right-click a tab to color, rename or lock it, or save a set of tabs as a group. |
+| **Compare two versions** | Use **Layout → Link navigation** to follow matching subfolders. **Tools → Compare and sync** lets you review one level of changes before copying selected files across. |
+| **Reclaim disk space** | Calculate folder sizes or use **Tools → Find duplicates** to review matching files. The duplicate finder leaves deletion to you. |
+| **Fit more on screen** | Right-click a column header to choose the details you need. Toggle the sidebar and preview independently. Choose Light, Dark, System or Space under **Settings → Appearance**. |
+
+### Find files as you type
+
+Press <kbd>Ctrl</kbd> + <kbd>F</kbd> to filter the active folder. Press <kbd>Enter</kbd> to include its subfolders. Combine terms with spaces or use the funnel in the search box.
+
+| Search | Matches |
+| --- | --- |
+| `kind:picture modified:7d` | Pictures changed in the last seven days |
+| `ext:mp4,mkv size:>500mb` | MP4 and MKV files larger than 500 MB |
+| `*.pdf -draft` | PDFs without “draft” in the filename |
+
+## Keyboard shortcuts
+
+| Keys | Action | Keys | Action |
+| --- | --- | --- | --- |
+| <kbd>Tab</kbd> | Switch panes | <kbd>Ctrl</kbd> + <kbd>U</kbd> | Swap folders |
+| <kbd>F5</kbd> | Copy across | <kbd>F6</kbd> | Move across |
+| <kbd>F2</kbd> | Rename selection | <kbd>F7</kbd> | New folder |
+| <kbd>Ctrl</kbd> + <kbd>T</kbd> | New tab | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | Reopen a tab |
+| <kbd>Ctrl</kbd> + <kbd>L</kbd> | Edit the path | <kbd>Alt</kbd> + <kbd>P</kbd> | Toggle preview |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>2</kbd> | Large thumbnails | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>6</kbd> | Details view |
+
+These are the defaults. **Settings → Customize** lets you remap shortcuts. The Windows F5 and F6 option changes those keys to Refresh and Switch pane after a restart.
+
+## Build on Windows
+
+The native x64 app is built from [C++20 and Qt 6 Widgets](native/). Start in a PowerShell window at the repository root. The setup script uses **WinGet** for missing build tools and the **Python 3 launcher** to download Qt into `.native-sdk`.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File setup.ps1
-powershell -ExecutionPolicy Bypass -File build-native.ps1 -Test -Installer
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+powershell -ExecutionPolicy Bypass -File .\build-native.ps1 -Test -Installer
 ```
 
-Use `-Deploy` for a portable folder without making the installer, or `-Run` to launch the development build. To use an existing Qt installation, supply `-Qt C:\Qt\6.8.3\msvc2022_64` with Widgets, Concurrent, Multimedia, SVG, Image Formats and PDF installed. The application runs without Python, Node, Rust or WebView2.
+| Output | How to use it |
+| --- | --- |
+| `out\ZanesExplorer\ZanesExplorer.exe` | Start the portable app. Keep the DLLs and plugin folders beside it. |
+| `out\ZanesExplorer-Setup-x64.exe` | Install for the current user and add a Start menu shortcut. Local builds are unsigned. |
 
-The optional npm commands `npm run dev`, `npm test` and `npm run build` call the same PowerShell script. The earlier app remains in `src` and `src-tauri`. Its npm commands are `legacy:dev` and `legacy:build`.
+**Coming from the Tauri version?** Older releases use a separate profile. Follow the [one-time migration guide](docs/MIGRATION.md) to bring over your settings, tabs and saved locations.
 
-## One-time profile migration
+<details>
+<summary><strong>Build options and dependencies</strong></summary>
 
-The native app saves preferences under `HKCU\Software\ZanesExplorer\ZanesExplorer`. Migration reads the old app's WebView2 local storage from a temporary copy. The converter accepts only recognized explorer keys. The source remains intact. The exported JSON and the backup contain private folder paths. Keep them outside the repository.
+Use Visual Studio 2022 Build Tools with the C++ desktop workload, CMake, the Windows SDK and Qt 6.8.3 for MSVC x64. The installer also needs NSIS. Supply `-Qt C:\Qt\6.8.3\msvc2022_64` to use an existing Qt SDK with Widgets, Concurrent, Multimedia, SVG, Image Formats and PDF.
 
-For a new migration, close both apps first. The one-time export helper requires Node.js. The running explorer has no Node dependency. Skip this step if settings have already been imported. A new export refuses to overwrite an existing file. Reimporting replaces the corresponding native settings.
+| Build switch | Result |
+| --- | --- |
+| `-Run` | Launch the development build |
+| `-Deploy` | Assemble the portable folder |
+| `-Test` | Run the isolated self-test and write `native-results.txt` |
+| `-StressSeconds 120` | Exercise large folders, transfers and thumbnails, then write `out\performance.txt` |
 
-```powershell
-npm.cmd install --prefix .native-sdk/profile-reader --ignore-scripts --no-audit --no-fund classic-level@3.0.0
-node tools/export-settings.cjs
-$profileFile = Join-Path $env:LOCALAPPDATA 'ZanesExplorer\legacy-profile.json'
-$exe = (Resolve-Path out\ZanesExplorer\ZanesExplorer.exe).Path
-foreach ($mode in '--import-legacy','--verify-legacy','--check-session') {
-    $p = Start-Process $exe -ArgumentList "$mode `"$profileFile`"" -WindowStyle Hidden -Wait -PassThru
-    if ($p.ExitCode) { throw "$mode failed with exit code $($p.ExitCode)" }
-}
-```
+The packaged app runs without Node.js, Python, Rust or WebView2. Optional npm shortcuts are `npm run dev`, `npm test` and `npm run build`. The older frontend remains in [src](src/) and [src-tauri](src-tauri/) with the commands `npm run legacy:dev` and `npm run legacy:build`.
 
-The importer saves the previous native keys in a timestamped INI file beside the JSON. Verification writes `import-report.txt` there. The session check opens the saved paths, checks active tabs and pane visibility, and exits. It expects a saved two-pane session with accessible folders. These commands are for the migration itself. Subsequent changes to preferences and tabs can intentionally differ from the original export.
+</details>
 
-## Native architecture
+<details>
+<summary><strong>File safety, recovery and media support</strong></summary>
 
-The executable starts in `native/main.cpp`. The Qt event loop owns widgets, the virtual table model and the pixmap cache. The scan pool has three workers. Thumbnail decoding, file jobs and analysis each have two. Media and analysis threads run at low priority. Obsolete scans receive cancellation flags and their results are ignored. Thumbnail requests are limited to twelve in flight per pane with a 32 MiB pixmap budget per pane. Folder watchers debounce bursts of updates.
+Undo and redo apply to eligible operations during the current session. Overwrites, merged destinations and permanent deletions can be irreversible. If Windows declines to recycle an item, the app stops and may offer to move it to same-drive recovery storage. Open **Tools → Recovery folder** to review retained files.
 
-`native/operations.cpp` dispatches Windows Shell file operations on COM-initialized worker threads. Windows provides progress and conflict dialogs. ZIP uses Windows tar. RAR requires WinRAR. Recovery is explicit if Windows declines to recycle a file. The optional same-drive Recovery folder is under the current user's local app data. Use **Tools → Recovery folder** to review retained items. They consume space until moved or deleted. Undo history is in memory for this session.
+ZIP support uses Windows tar. RAR requires WinRAR. Video frames, embedded album art and some image formats depend on installed codecs and Windows thumbnail providers.
 
-## Verification
+</details>
 
-The `-Test` switch exercises an isolated settings profile and temporary folders, including real file operations. See `native-results.txt` for individual assertions. A test rendering is written to `native-ui.png`. Windows font rendering requires the Windows platform plugin. The offscreen plugin can produce missing glyphs.
+<details>
+<summary><strong>Inside the native app</strong></summary>
 
-For a two-minute load test, use `powershell -ExecutionPolicy Bypass -File build-native.ps1 -StressSeconds 120`. The test creates 10,000 temporary text files, 240 JPEGs, and copy targets inside an isolated directory under `out`. It measures listing and filter times, event-loop intervals, memory, handles and cache use. Copies are verified by SHA-256. The report is `out\performance.txt`. Fixture creation and cleanup take extra time.
+The [Qt event loop](native/main.cpp) owns the widgets, virtual file table and thumbnail cache. Separate worker pools handle [folder scans and decoding](native/files.cpp), [file operations](native/operations.cpp) and analysis. Each [pane](native/pane.cpp) limits thumbnail work to 12 requests in flight and uses a 32 MiB pixmap cache. Switching folders cancels obsolete scans.
 
-See [native coverage and limitations](FEATURES.md) before replacing an existing installation.
+See the [native test report](NATIVE-TESTS.md) for measured timings, memory use and coverage limits.
+
+</details>
+
+---
+
+<div align="center">
+
+[Feature comparison](FEATURES.md) · [Test report](NATIVE-TESTS.md) · [Third-party notices](native/licenses/NOTICE.txt) · [Report an issue](https://github.com/BolognaPaste/Zane-s-File-Explorer/issues)
+
+</div>
