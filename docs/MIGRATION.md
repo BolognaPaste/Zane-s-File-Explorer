@@ -11,11 +11,18 @@ Use this guide once if you ran the older Tauri app on this Windows account. [Bui
 
 The native app saves preferences under `HKCU\Software\ZanesExplorer\ZanesExplorer`. Migration reads the old app's WebView2 local storage from a temporary copy. The converter accepts only recognized explorer keys. The source remains intact. The exported JSON and the backup contain private folder paths. Keep them outside the repository.
 
-For a new migration, close both apps first. The one-time export helper requires Node.js. The running explorer has no Node dependency. A new export refuses to overwrite an existing file.
+For a new migration, close both apps first. The [one-time export helper](https://github.com/BolognaPaste/Zane-s-File-Explorer/blob/Rust/tools/export-settings.cjs) lives on the Rust branch and requires Node.js. The commands below fetch it into the ignored SDK folder without switching branches. The running explorer has no Node dependency. A new export refuses to overwrite an existing file.
 
 ```powershell
+git fetch origin Rust
+if ($LASTEXITCODE) { throw 'Could not fetch Rust' }
+New-Item -ItemType Directory -Force .native-sdk | Out-Null
+git show FETCH_HEAD:tools/export-settings.cjs | Set-Content -Encoding UTF8 .native-sdk/export-settings.cjs
+if ($LASTEXITCODE) { throw 'Could not read the export helper' }
 npm.cmd install --prefix .native-sdk/profile-reader --ignore-scripts --no-audit --no-fund classic-level@3.0.0
-node tools/export-settings.cjs
+if ($LASTEXITCODE) { throw 'Could not install the profile reader' }
+node .native-sdk/export-settings.cjs
+if ($LASTEXITCODE) { throw 'Profile export failed' }
 $profileFile = Join-Path $env:LOCALAPPDATA 'ZanesExplorer\legacy-profile.json'
 $exe = (Resolve-Path out\ZanesExplorer\ZanesExplorer.exe).Path
 foreach ($mode in '--import-legacy','--verify-legacy','--check-session') {

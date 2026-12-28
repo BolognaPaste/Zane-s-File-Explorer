@@ -3,7 +3,7 @@ RequestExecutionLevel user
 Name "Zane's File Explorer"
 OutFile "..\out\ZanesExplorer-Setup-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\ZanesExplorer"
-Icon "..\src-tauri\icons\icon.ico"
+Icon "icons\icon.ico"
 SetCompressor /SOLID lzma
 Page instfiles
 UninstPage uninstConfirm

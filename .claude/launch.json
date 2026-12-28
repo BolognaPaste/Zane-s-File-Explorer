@@ -3,12 +3,15 @@
   "configurations": [
     {
       "name": "dev",
-      "runtimeExecutable": "npm",
+      "runtimeExecutable": "powershell.exe",
       "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "port": 3000
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "build-native.ps1",
+        "-Run"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128.png" alt="" width="76" height="76">
+<img src="native/icons/128x128.png" alt="" width="76" height="76">
 
 # Zane’s File Explorer
 
@@ -79,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File .\build-native.ps1 -Test -Installer
 | `out\ZanesExplorer\ZanesExplorer.exe` | Start the portable app. Keep the DLLs and plugin folders beside it. |
 | `out\ZanesExplorer-Setup-x64.exe` | Install for the current user and add a Start menu shortcut. Local builds are unsigned. |
 
-**Coming from the Tauri version?** Older releases use a separate profile. Follow the [one-time migration guide](docs/MIGRATION.md) to bring over your settings, tabs and saved locations.
+**Looking for the previous version?** The [Rust branch](https://github.com/BolognaPaste/Zane-s-File-Explorer/tree/Rust) preserves the Tauri app, its tests and its original build instructions. Follow the [one-time migration guide](docs/MIGRATION.md) to bring over your settings, tabs and saved locations.
 
 <details>
 <summary><strong>Build options and dependencies</strong></summary>
@@ -93,7 +93,7 @@ Use Visual Studio 2022 Build Tools with the C++ desktop workload, CMake, the Win
 | `-Test` | Run the isolated self-test and write `native-results.txt` |
 | `-StressSeconds 120` | Exercise large folders, transfers and thumbnails, then write `out\performance.txt` |
 
-The packaged app runs without Node.js, Python, Rust or WebView2. Optional npm shortcuts are `npm run dev`, `npm test` and `npm run build`. The older frontend remains in [src](src/) and [src-tauri](src-tauri/) with the commands `npm run legacy:dev` and `npm run legacy:build`.
+The packaged app runs without Node.js, Python, Rust or WebView2. Run the PowerShell script directly from the repository root.
 
 </details>
 
