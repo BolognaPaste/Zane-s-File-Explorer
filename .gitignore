@@ -5,3 +5,6 @@ src.zip
 out/
 aqtinstall.log*
 *.7z
+native-build.log
+native-results.txt
+native-ui*.png

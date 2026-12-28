@@ -1,0 +1,12 @@
+Zane's File Explorer uses dynamically linked Qt 6.8.3 libraries, including Qt PDF and Qt Multimedia, and the FFmpeg libraries bundled with Qt. Library copyrights remain with their respective authors.
+
+Qt source and third-party notices
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/
+https://doc.qt.io/qt-6/licensing.html
+https://doc.qt.io/qt-6/qtpdf-licensing.html
+
+FFmpeg project and source
+https://ffmpeg.org/
+https://ffmpeg.org/download.html
+
+The LGPL license texts and GPL v3 terms are included alongside this notice. Compatible replacement DLLs may be used in the application directory. Microsoft Visual C++ runtime files are provided under the applicable Microsoft redistribution terms.

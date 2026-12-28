@@ -1,1 +1,16 @@
-{"name":"zanes-file-explorer","version":"0.3.0","private":true,"scripts":{"tauri":"tauri","dev":"tauri dev","build":"tauri build"},"devDependencies":{"@tauri-apps/cli":"^2"}}
+{
+  "name": "zanes-file-explorer",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File build-native.ps1 -Run",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File build-native.ps1 -Deploy -Test -Installer",
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File build-native.ps1 -Test",
+    "tauri": "tauri",
+    "legacy:dev": "tauri dev",
+    "legacy:build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

@@ -1,5 +1,24 @@
 # Feature comparison
 
+## Native x64 build
+
+The primary executable is built from the C++ sources in `native/`. The historical comparison below describes the 0.3 Tauri baseline. The native port uses the same two-pane workflow, bottom tabs, inline trees, media detection, transfer commands, navigation locks, collections, folder formats and analysis tools.
+
+| Area | Native behavior and remaining differences |
+| --- | --- |
+| Session | The native profile starts with Home and Downloads. Tabs, folder formats, shortcuts, references and preferences are saved independently. WebView2 local storage is never imported or modified. |
+| Files | Windows Shell supplies progress, cancellation and collision handling. The optional queue is enabled initially. Undo checks modification times and avoids restoring over existing destinations. Permanent deletes, merges and overwrites have no guaranteed inverse. |
+| Recovery | If Windows declines recycling, the app stops the operation. For an unstarted batch with no queued jobs, the app can offer a same-drive move to local recovery storage. The user has to accept it. Tools → Recovery folder opens retained files. Windows recycle settings remain unchanged. |
+| Layout | The folder graph expands drives and folders, with up to 40 children per branch and 300 nodes total. The Home button opens a This PC dialog with shortcuts, drives, capacity and recent files. Preferences can place tabs above the files after restart. The native themes and grouping ranges differ from the Tauri version. |
+| Media | Windows Shell providers and Qt image codecs supply thumbnails. Album detection uses local artwork and thumbnail providers. Availability of embedded covers, RAW images and video frames depends on installed providers. The native viewer uses Qt PDF and Qt Multimedia. |
+| Shell integration | The Windows context menu is available for one item. The app uses the Windows file clipboard, native drag and drop, Windows tar for ZIP and an optional WinRAR executable. External drag sources default to copy. |
+
+The native self-test checks two panes, inline expansion, grid and details mode, tab locks, rapid navigation, session restore, the graph dialog, search, duplicate hashing, local artwork, ZIP round trips, queued copies, move and rename inverses, changed-item checks, cancellation before dispatch and recovery. The 50,000-row check exercises model reset with preloaded data. It does not measure filesystem scan throughput.
+
+Additional live checks are needed for shell extensions, external drag and drop, clipboard interoperability, playback across codecs, WinRAR, online and disconnected network shares, mid-transfer cancellation, installer lifecycle and extended load. The previous frontend remains available through the legacy build commands.
+
+## Earlier Tauri comparison
+
 The starting point already had tabs, two panes, live folder updates, file previews, multi-rename, archive actions, drag and drop, conflict handling, progress, cancellation, undo, redo, folder-specific sorting and a graph view. This comparison records the additional behavior and the important differences from the reference products.
 
 ## Working with two folders
