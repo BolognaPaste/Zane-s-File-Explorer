@@ -7,11 +7,12 @@ static QWidget* spacer() {
     s->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     return s;
 }
-static QMenu* menuButton(QToolBar* bar, QString title, int code = 0) {
+static QMenu* menuButton(QToolBar* bar, QString title, QString icon = {}) {
     auto b = new QToolButton(bar);
     b->setText(title);
-    if (code)
-        b->setIcon(symbol(code));
+    if (!icon.isEmpty())
+        b->setIcon(art(icon));
+    b->setProperty("plain", QStringList{"File", "Edit", "Tools", "Settings"}.contains(title));
     b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     b->setPopupMode(QToolButton::InstantPopup);
     b->setAutoRaise(true);
@@ -19,6 +20,36 @@ static QMenu* menuButton(QToolBar* bar, QString title, int code = 0) {
     b->setMenu(m);
     bar->addWidget(b);
     return m;
+}
+static QIcon commandArt(QString name, int glyph = 0) {
+    static const QHash<QString, QString> icons{{"Details", "list"},
+                                               {"Large thumbnails", "view"},
+                                               {"Navigation pane", "side"},
+                                               {"Dual panes", "panes"},
+                                               {"Preview pane", "prev"},
+                                               {"Cut", "cut"},
+                                               {"Copy", "copy"},
+                                               {"Paste", "paste"},
+                                               {"Copy Files", "sendCopy"},
+                                               {"Move", "sendMove"},
+                                               {"Rename", "ren"},
+                                               {"New folder", "gold"},
+                                               {"Delete", "trash"},
+                                               {"Properties", "info"},
+                                               {"Slideshow", "pics"},
+                                               {"Keyboard and mouse", "info"}};
+    if (icons.contains(name)) {
+        QColor color = name == "Delete"                          ? QColor("#ed5757")
+                       : (name == "Move" || name == "Slideshow") ? QColor("#0eb492")
+                       : (name == "Copy Files" || name == "Rename" || name == "Properties" ||
+                          name == "Keyboard and mouse")
+                           ? blueInk()
+                           : muted();
+        return art(icons[name], color);
+    } else if (glyph)
+        return symbol(glyph, blueInk());
+
+    return {};
 }
 Window::Window() {
     QFont font("Segoe UI", prefs.value("fontSize", 9).toInt());
@@ -52,17 +83,41 @@ Window::Window() {
     favorites = addToolBar("Favorites");
     for (auto bar : {top, commands, favorites}) {
         bar->setMovable(false);
-        bar->setIconSize({18, 18});
+        bar->setIconSize({bar == commands ? 17 : 16, bar == commands ? 17 : 16});
+        bar->setFixedHeight(qMax(bar == favorites ? 32 : 36, QFontMetrics(font).height() + 13));
         bar->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     }
+    commands->setObjectName("commands");
+    favorites->setObjectName("favorites");
     favorites->setAcceptDrops(true);
     favorites->installEventFilter(this);
     search = new QLineEdit;
-    search->setPlaceholderText("Filter here or press Enter to search");
     search->setClearButtonEnabled(true);
-    search->setMinimumWidth(160);
-    search->setMaximumWidth(365);
-    search->setFixedHeight(27);
+    search->setFixedHeight(qMax(26, QFontMetrics(font).height() + 6));
+    search->setToolTip("Filter this pane as you type. Press Enter to search subfolders.");
+    search->addAction(art("search"), QLineEdit::LeadingPosition);
+    auto filter = search->addAction(art("filter"), QLineEdit::TrailingPosition);
+    filter->setToolTip("Search filters");
+    connect(filter, &QAction::triggered, this, [this] {
+        QMenu menu;
+        if (!active->isPC()) {
+            for (QString term : {"kind:folder", "kind:picture", "kind:video", "kind:music", "kind:document",
+                                 "kind:archive", "modified:7d", "size:>100mb"}) {
+                menu.addAction(term, [this, term] {
+                    search->setText((search->text().trimmed() + " " + term).trimmed());
+                    search->setFocus();
+                    filterTimer.start();
+                });
+            }
+            menu.addSeparator();
+            menu.addAction(actions.value("Save search…"));
+        }
+        menu.addAction("Clear filter", [this] {
+            search->clear();
+            filterTimer.start();
+        });
+        menu.exec(search->mapToGlobal(QPoint(0, search->height())));
+    });
     search->installEventFilter(this);
     filterTimer.setSingleShot(true);
     filterTimer.setInterval(160);
@@ -122,11 +177,7 @@ Window::Window() {
     bar->addWidget(cancel);
     bar->hide();
     connect(search, &QLineEdit::textEdited, this, [this] { filterTimer.start(); });
-    connect(&filterTimer, &QTimer::timeout, this, [this] {
-        active->tab().spec.query = search->text();
-        active->tab().spec.recursive = false;
-        active->refresh(false);
-    });
+    connect(&filterTimer, &QTimer::timeout, this, [this] { active->filterNow(search->text()); });
     connect(search, &QLineEdit::returnPressed, this, [this] {
         filterTimer.stop();
         auto& s = active->tab().spec;
@@ -148,43 +199,108 @@ void Window::setTheme(QString name) {
                 (name == "System" && QApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark);
     bool cosmic = name == "Space";
     if (name != "System") {
-        auto ink = dark ? QColor("#e4ecf6") : QColor("#1a2c40");
-        auto bg = dark ? QColor(cosmic ? "#1b1b37" : "#252a30") : QColor("#f6f8fb");
-        pal.setColor(QPalette::Base, dark ? QColor(cosmic ? "#101126" : "#191d22") : QColor("#ffffff"));
+        auto ink = dark ? QColor("#f1f5fc") : QColor("#142947");
+        auto bg = dark ? QColor(cosmic ? "#1b1b37" : "#171a1f") : QColor("#f6f7f9");
+        pal.setColor(QPalette::Base, dark ? QColor(cosmic ? "#101126" : "#1d2026") : QColor("#ffffff"));
         for (auto role : {QPalette::Window, QPalette::Button})
             pal.setColor(role, bg);
         for (auto role : {QPalette::WindowText, QPalette::ButtonText, QPalette::Text})
             pal.setColor(role, ink);
+        pal.setColor(QPalette::AlternateBase, dark ? QColor("#222730") : QColor("#f6f9ff"));
         pal.setColor(QPalette::Highlight,
-                     cosmic ? QColor("#7555bf") : QColor(prefs.value("accent", "#2469ac").toString()));
+                     cosmic ? QColor("#7555bf") : QColor(prefs.value("accent", "#3976ef").toString()));
         pal.setColor(QPalette::HighlightedText,
                      pal.highlight().color().lightness() > 145 ? QColor("#0c2131") : QColor("#ffffff"));
         pal.setColor(QPalette::PlaceholderText, dark ? QColor("#97a7bc") : QColor("#687d96"));
     }
     qApp->setPalette(pal);
-    auto edge = dark ? "#404852" : "#d6dfe9";
-    setStyleSheet(
-        QString(R"(
- QToolBar {border:0;border-bottom:1px solid %1;spacing:2px;padding:3px 6px;}
- QToolButton {padding:3px 5px;border:1px solid transparent;border-radius:3px;}
- QToolButton[popupMode="2"] {padding-right:13px;}
- QToolButton::menu-indicator {subcontrol-position: right center;right:2px;width:8px;height:8px;}
- QToolButton:hover,QToolButton:checked{background:rgba(68,143,213,42);border-color:rgba(62,126,193,78);}
- QToolButton:disabled {color:#8895a4;}
- QToolBar::separator{background:%1;width:1px;margin:3px 4px;}
+    auto edge = dark ? "#30343b" : "#cfd7e3";
+    auto accent = pal.highlight().color();
+    auto tint = QString("rgba(%1,%2,%3,37)").arg(accent.red()).arg(accent.green()).arg(accent.blue());
+    setStyleSheet(QString(R"(
+ QToolBar {background:palette(window);border:0;border-bottom:1px solid %1;spacing:1px;padding:0 6px;}
+ QToolButton {padding:3px 5px;border:1px solid transparent;border-radius:5px;}
+ QToolBar QToolButton {padding:3px 4px;}
+ QToolButton[popupMode="2"] {padding-right:12px;}
+ QToolButton::menu-indicator {subcontrol-position:right center;right:2px;width:7px;height:7px;}
+ QToolButton[plain="true"]::menu-indicator {image:none;width:0;height:0;}
+ QToolBar QToolButton[plain="true"] {padding:3px 4px;}
+ QToolButton::menu-button{border:0;width:13px;border-radius:3px;}
+ QToolButton::menu-button:hover{background:%4;}
+ QToolButton:hover,QToolButton:checked,QToolButton:pressed{background:%4;}
+ QToolButton:disabled {color:%5;}
+ QToolBar::separator{background:%1;width:1px;margin:6px 5px;}
+ QToolBar#commands QToolButton{padding:3px 7px;}
+ QToolBar#commands QToolButton[popupMode="2"]{padding-right:15px;}
+ QToolBar#favorites QToolButton, #hint,#statusStrip QLabel,QTabBar::tab {font-size:%8px;}
+ #hint {color:%5;font-style:italic;}
  #nav{background:%2;} #nav[active="true"]{background:%3;}
- #nav QToolButton{padding:2px;}
- #crumbs,QLineEdit{background:palette(base);border:1px solid %1;border-radius:3px;padding:2px 4px;}
- QLineEdit:focus{border:1px solid #408bea;}
- QHeaderView::section{background:palette(window);padding:4px 5px;border:0;border-bottom:1px solid %1;border-right:1px solid %1;}
- QTableView{border:0;outline:0;} QSplitter::handle{background:%1;} QSplitter::handle:hover{background:#5493cd;}
- QTabBar::tab{padding:5px 10px;border-right:1px solid %1;border-top:2px solid transparent;max-width:185px;}
- QTabBar::tab:selected{background:palette(base);border-top:2px solid #3688d5;}
+ #nav QToolButton{padding:0;border:none;border-radius:3px;}
+ #nav QToolButton:hover{background:rgba(255,255,255,34);}
+ QLineEdit,#crumbs{background:palette(base);border:1px solid %1;border-radius:4px;padding:1px 4px;}
+ #crumbs{background:%6;padding:0;}
+ #crumbs QToolButton{padding:0 3px;}
+ QLineEdit:focus{border:1px solid %7;}
+ QHeaderView {background:palette(base);border:0;}
+ QHeaderView::section{background:palette(base);padding:2px 6px;border:0;border-bottom:1px solid %1;border-right:1px solid %1;font-size:%8px;font-weight:600;}
+ QHeaderView::section:hover{background:%4;}
+ QTableView{border:0;outline:0;selection-background-color:transparent;selection-color:palette(text);}
+ QSplitter::handle{background:%1;} QSplitter::handle:hover{background:%7;}
+ #tabStrip,#statusStrip{border-top:1px solid %1;background:palette(window);}
+ #statusStrip QLabel[counter="true"]{border-right:1px solid %1;padding-right:6px;}
+ #freeSpace,#capacity{color:%5;}
+ QTabBar::tab{padding:4px 7px;border:1px solid transparent;border-top:2px solid transparent;max-width:185px;border-radius:4px;}
+ QTabBar::tab:hover{background:%4;}
+ QTabBar::tab:selected{background:palette(base);border:1px solid %1;border-top:2px solid %7;font-weight:600;}
  QMenu{padding:4px;}QMenu::item{padding:6px 27px 6px 25px;} QMenu::item:selected{background:palette(highlight);color:palette(highlighted-text);}
- QProgressBar{border:1px solid %1;background:palette(base);}QProgressBar::chunk{background:#3097d0;}
+ QProgressBar{border:1px solid %1;background:palette(base);}QProgressBar::chunk{background:%7;}
  QListWidget,QTreeView{border:0;}QListWidget::item,QTreeView::item{padding:3px;}
+ QScrollBar:vertical{background:transparent;width:8px;margin:2px 1px;}
+ QScrollBar:horizontal{background:transparent;height:8px;margin:1px 2px;}
+ QScrollBar::handle{background:%9;min-height:22px;min-width:22px;border-radius:2px;}
+ QScrollBar::handle:hover{background:%7;}
+ QScrollBar::add-line,QScrollBar::sub-line{width:0;height:0;}
+ QScrollBar::add-page,QScrollBar::sub-page{background:transparent;}
+ #thisPC,#placesPage,#preview{background:palette(base);border:0;}
+ #pcTitle{font-size:23px;font-weight:600;}
+ QLabel[pcHeading="true"]{font-size:15px;font-weight:600;}
+ #placeCard{background:palette(base);border:1px solid %1;border-radius:12px;}
+ #placeCard:hover,#placeCard:focus{background:%4;border-color:%7;}
+ #placeName{font-size:14px;font-weight:600;}
+ #diskMeter,#placeCard QProgressBar{background:%10;border:0;border-radius:3px;}
+ #diskMeter::chunk,#placeCard QProgressBar::chunk{border-radius:3px;}
+ #previewImage{background:%10;border-radius:12px;}
+ #previewName{font-size:17px;font-weight:600;}
+ #previewInfo{border-top:1px solid %1;padding:10px 0;}
  )")
-            .arg(edge, dark ? "#373f49" : "#e4e9ef", dark ? (cosmic ? "#54447d" : "#1f4f7c") : "#a7cdef"));
+                      .arg(edge, dark ? "#474f5a" : "#afb5bd",
+                           dark ? (cosmic ? "#54447d" : "#3d628e") : "#6999c9", tint, muted().name(),
+                           dark ? "#212832" : "#edf2f9", accent.name(),
+                           QString::number(qMax(12, QFontInfo(qApp->font()).pixelSize() - 1)),
+                           dark ? "#485468" : "#c2d4fb")
+                      .arg(dark ? "#252a32" : "#e9eef5"));
+    if (left && right) {
+        for (auto a : actions) {
+            auto icon = commandArt(a->text());
+            if (!icon.isNull())
+                a->setIcon(icon);
+        }
+        for (auto a : top->actions())
+            if (auto source = actions.value(a->text()))
+                a->setIcon(source->icon());
+        for (auto pane : {left, right}) {
+            if (pane->pathBox->currentWidget() == pane->crumbs)
+                pane->updateNav();
+            for (int i = 0; i < pane->states.size(); ++i)
+                pane->tabs->setTabIcon(i,
+                                       art(pane->states[i].spec.path == "::pc" ? "pc" : "folder", blueInk()));
+        }
+    }
+}
+void Window::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    if (left && search)
+        search->setFixedWidth(qBound(150, qMin(width() * 26 / 100, width() - 774), 440));
 }
 void Window::activate(Pane* p) {
     if (restoring || !p)
@@ -332,10 +448,20 @@ void Window::pin(QStringList list) {
     rebuildLinks();
 }
 void Window::rebuildLinks() {
-    favorites->clear();
+    for (auto action : favorites->actions()) {
+        favorites->removeAction(action);
+        action->deleteLater();
+    }
     places->clear();
     auto place = [this](QString title, QString p, int glyph) {
-        auto i = new QListWidgetItem(symbol(glyph), title, places);
+        static const QHash<QString, QString> names{
+            {"This PC", "pc"},     {"Home", "home"},      {"Desktop", "desk"},
+            {"Documents", "docs"}, {"Downloads", "down"}, {"Pictures", "pics"},
+            {"Music", "music"},    {"Videos", "vids"},    {"Recycle Bin", "trash"}};
+        auto icon = names.contains(title) ? art(names[title], blueInk())
+                    : glyph == 0xe734     ? art("star")
+                                          : symbol(glyph, blueInk());
+        auto i = new QListWidgetItem(icon, title, places);
         i->setData(Qt::UserRole, p);
         i->setToolTip(native(p));
     };
@@ -350,23 +476,27 @@ void Window::rebuildLinks() {
     }
     place("Network", "shell:NetworkPlacesFolder", 0xe968);
     place("Recycle Bin", "shell:RecycleBinFolder", 0xe74d);
-    favorites->addAction(symbol(0xe734, QColor("#cc8720")),
-                         pins.isEmpty() ? "Favorites   ·   Drop folders here" : "Favorites",
-                         [this] { pin({active->path()}); });
+    favorites->addAction("Favorites bar", [this] { pin({active->path()}); })
+        ->setToolTip("Pin current folder");
+    if (pins.isEmpty()) {
+        auto hint = new QLabel("Drop folders here to pin them");
+        hint->setObjectName("hint");
+        favorites->addWidget(hint);
+    }
     for (auto& p : pins) {
         place(base(p), p, 0xe734);
         auto a = favorites->addAction(base(p), [this, p] { showPath(p); });
         a->setToolTip(native(p));
     }
     favorites->addWidget(spacer());
-    auto m = menuButton(favorites, "Manage favorites");
+    auto m = menuButton(favorites, "Favorites", "star");
     m->addAction("Pin current folder", [this] { pin({active->path()}); });
     for (auto& p : pins)
         m->addAction("Remove " + base(p), [this, p] {
             pins.removeAll(p);
             QTimer::singleShot(0, this, &Window::rebuildLinks);
         });
-    auto quick = menuButton(favorites, "Quick access", 0xe8b7);
+    auto quick = menuButton(favorites, "Quick access", "gold");
     for (int n = 0; n < places->count(); ++n) {
         auto i = places->item(n);
         quick->addAction(i->icon(), i->text(), [this, n] { places->itemClicked(places->item(n)); });
@@ -375,18 +505,17 @@ void Window::rebuildLinks() {
 void Window::setupMenus() {
     auto file = menuButton(top, "File"), edit = menuButton(top, "Edit"), tools = menuButton(top, "Tools"),
          settings = menuButton(top, "Settings");
-    top->addSeparator();
+    top->addWidget(spacer());
     auto view = menuButton(top, "View");
+    auto beforeSort = top->addSeparator();
     auto sort = menuButton(top, "Sort");
     auto folder = menuButton(top, "Folder");
-    auto layout = menuButton(top, "Layout");
     top->addSeparator();
+    auto layout = menuButton(top, "Layout");
+    auto beforeCut = top->addSeparator();
     auto add = [this](QMenu* m, QString name, QString key, int glyph, std::function<void()> fn) {
         auto a = new QAction(name, this);
-        if (glyph)
-            a->setIcon(symbol(glyph, name == "Delete"       ? QColor("#dc5146")
-                                     : name == "New folder" ? QColor("#ca8819")
-                                                            : QColor("#287dc2")));
+        a->setIcon(commandArt(name, glyph));
         QList<QKeySequence> keys;
         for (auto& s : prefs.value("shortcuts/" + name, key).toString().split('|', Qt::SkipEmptyParts))
             keys.append(QKeySequence(s));
@@ -690,7 +819,15 @@ void Window::setupMenus() {
     for (QString s : {"Details", "Large thumbnails", "Navigation pane", "Dual panes", "Preview pane", "Cut",
                       "Copy", "Paste"}) {
         auto source = actions[s];
-        auto a = top->addAction(source->icon(), s);
+        auto a = new QAction(source->icon(), s, top);
+        if (s == "Details" || s == "Large thumbnails")
+            top->insertAction(beforeSort, a);
+        else if (s == "Cut" || s == "Copy" || s == "Paste")
+            top->addAction(a);
+        else
+            top->insertAction(beforeCut, a);
+        if (s == "Details" || s == "Large thumbnails")
+            a->setCheckable(true);
         source->setProperty("topButton", true);
         a->setVisible(prefs.value("buttons/" + s, true).toBool());
         a->setToolTip(s);
@@ -709,12 +846,26 @@ void Window::setupMenus() {
     for (QString name : {"Copy Files", "Move", "Rename", "New folder", "Delete", "Archive Files",
                          "Properties", "Slideshow", "Keyboard and mouse"}) {
         if (name == "Archive Files") {
-            auto m = menuButton(commands, name, 0xf012);
+            auto m = menuButton(commands, name, "zip");
+            archiveButton = qobject_cast<QToolButton*>(m->parentWidget());
+            archiveButton->setIcon(art("zip", QColor("#cd9631")));
             m->addActions(archives->actions());
             continue;
         }
         auto a = actions[name];
+        if (name == "Keyboard and mouse")
+            commands->addWidget(spacer());
+        if (name == "New folder")
+            a->setIconText("New Folder");
         commands->addAction(a);
+        if (name == "New folder") {
+            auto b = qobject_cast<QToolButton*>(commands->widgetForAction(a));
+            auto menu = new QMenu(b);
+            menu->addAction(actions.value("New folder"));
+            menu->addAction(actions.value("New file"));
+            b->setMenu(menu);
+            b->setPopupMode(QToolButton::MenuButtonPopup);
+        }
         a->setProperty("toolbar", true);
         commands->widgetForAction(a)->setVisible(prefs.value("buttons/" + name, true).toBool());
         if (name == "Keyboard and mouse")
@@ -1399,8 +1550,19 @@ void Window::updateActions() {
     for (QString name : {"Link navigation", "Compare and sync…"})
         if (auto a = actions.value(name))
             a->setEnabled(!left->isPC() && !right->isPC());
-    search->setPlaceholderText(active->isPC() ? "Filter places, drives and recent files"
-                                              : "Filter here or press Enter to search");
+    bool files = !active->isPC();
+    bool selected = files && active->table->selectionModel()->hasSelection();
+    for (QString name : {"Copy Files", "Move", "Rename", "Delete", "Delete permanently", "Cut", "Copy"})
+        actions[name]->setEnabled(selected);
+    if (archiveButton)
+        archiveButton->setEnabled(selected);
+    for (auto a : top->actions()) {
+        if (a->text() == "Details")
+            a->setChecked(files && !active->model->dataSet.grid);
+        if (a->text() == "Large thumbnails")
+            a->setChecked(files && active->model->dataSet.grid);
+    }
+    search->setPlaceholderText(files ? "Search " + base(active->path()) : "Search This PC shortcuts");
 }
 void Window::calculateSizes() {
     auto pane = active;

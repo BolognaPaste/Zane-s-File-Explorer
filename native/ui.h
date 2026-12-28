@@ -49,7 +49,7 @@ class Pane : public QWidget {
     QStackedWidget* pathBox;
     QWidget* crumbs;
     QTableView* table;
-    QTreeWidget* pc = nullptr;
+    QScrollArea* pc = nullptr;
     quint64 pcRevision = 0;
     bool isPC() { return current >= 0 && path() == "::pc"; }
     void focusList() {
@@ -61,17 +61,24 @@ class Pane : public QWidget {
     void showPC();
     void up();
     void filterPC();
-    void enterPlace(QTreeWidgetItem*);
+    QList<QPushButton*> cards;
+    int pcColumns = 0;
+    void arrangePC();
     Model* model;
     QLabel *status, *space;
-    QProgressBar* meter;
+    QLabel *folderCount, *fileCount;
     QToolButton *back, *forward;
     QFileSystemWatcher watch;
     QTimer refreshTimer, resizeTimer;
     Stop stop = token();
     QCache<QString, QPixmap> cache{32768};
     QSet<QString> pending;
-    bool loading = false, changing = false, hot = false;
+    bool loading = false, changing = false, headerReady = false;
+    bool clock24 = false;
+    QByteArray savedHeader;
+    Listing unfiltered;
+    QString unfilteredPath;
+    void filterNow(QString query);
     QStringList restoreSelection;
     QString hover;
     explicit Pane(Window*, QString);
@@ -124,6 +131,8 @@ class Window : public QMainWindow {
     QSplitter *split = nullptr, *outer;
     QToolBar *top, *commands, *favorites;
     QLineEdit* search;
+    QToolButton* archiveButton = nullptr;
+    void resizeEvent(QResizeEvent*) override;
     QTimer filterTimer, previewTimer;
     QTreeView* tree;
     QFileSystemModel* fs;
@@ -180,5 +189,11 @@ class Window : public QMainWindow {
     void closeEvent(QCloseEvent*) override;
     bool eventFilter(QObject*, QEvent*) override;
 };
+bool night();
+QColor muted();
+QColor blueInk();
+QIcon art(QString name, QColor ink = {});
+QIcon itemArt(const Item&);
+QIcon placeArt(int);
 QIcon symbol(int code, QColor color = QColor("#2675b9"));
 QToolButton* button(QWidget*, int, QString, std::function<void()>);

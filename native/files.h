@@ -80,6 +80,7 @@ struct Listing {
     qint64 size = 0, free = -1, total = -1;
     bool grid = false, limited = false;
 };
+Listing filterListing(const Listing&, QString, Stop);
 Listing scanFolder(Spec spec, Stop stop);
 QImage thumbnail(const Item&, int);
 QString digest(QString path, Stop stop);

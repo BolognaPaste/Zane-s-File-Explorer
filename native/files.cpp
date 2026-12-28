@@ -147,6 +147,30 @@ static Predicate filter(QString text) {
     return
         [terms](auto& i) { return std::all_of(terms.begin(), terms.end(), [&](auto& f) { return f(i); }); };
 }
+Listing filterListing(const Listing& all, QString query, Stop stop) {
+    if (query.isEmpty())
+        return all;
+    Listing result;
+    result.grid = all.grid;
+    result.free = all.free;
+    result.total = all.total;
+    result.hidden = all.hidden;
+    auto matches = filter(query);
+    for (auto& i : all.items) {
+        if (*stop)
+            return {};
+        if (!matches(i))
+            continue;
+        result.items.append(i);
+        if (i.dir())
+            ++result.folders;
+        else {
+            ++result.files;
+            result.size += i.size;
+        }
+    }
+    return result;
+}
 Listing scanFolder(Spec s, Stop stop) {
     Listing r;
     auto match = filter(s.query);

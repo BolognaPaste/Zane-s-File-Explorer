@@ -4,6 +4,8 @@ A Windows file manager with two independent file displays in one window. The blu
 
 The default layout uses compact rows, folder tabs at the bottom and a draggable divider. Double-click the divider to reset it. Open **Layout → Navigation pane** for the folder tree, or **Layout → Link navigation** to follow matching subfolders. Drag folders to the Favorites bar to pin them.
 
+The arrow next to each address opens that tab’s history. The arrow pointing across the divider opens the same folder on the other side. In wider panes, the bottom-right buttons switch between Details and thumbnails. The search box’s filter button adds file types, dates or size limits.
+
 ## Download
 
 The current Windows build is native x64 C++20 with Qt 6 Widgets. Run `out\ZanesExplorer\ZanesExplorer.exe` from the deployed folder or use `out\ZanesExplorer-Setup-x64.exe`. Keep the DLLs and plugin folders beside the executable. Older GitHub releases use Tauri.
@@ -13,6 +15,7 @@ The locally built installer is unsigned.
 ## Features
 
 - **Two panes with tabs.** Copy or move between them with F5 and F6, or drag and drop.
+- **This PC in either pane.** Click the Home icon, choose This PC in Quick access, or type `This PC` in the address field. Browse drives, quick access and recent files with the other pane still visible. Use Back to return to the previous folder. When copying toward This PC, choose a specific destination folder.
 - **Inline folder trees.** Click a folder arrow to expand or collapse subfolders beneath it. Click a child name to navigate, or middle-click it to open a background tab. In Details, Right and Left expand and collapse the focused folder.
 - **Fast.** Folder scans, thumbnail loading and transfers use separate worker pools.
 - **Type to find.** Start typing to jump to a file, or filter the folder from the search box. Press Enter to search subfolders too.
@@ -43,7 +46,26 @@ powershell -ExecutionPolicy Bypass -File build-native.ps1 -Test -Installer
 
 Use `-Deploy` for a portable folder without making the installer, or `-Run` to launch the development build. To use an existing Qt installation, supply `-Qt C:\Qt\6.8.3\msvc2022_64` with Widgets, Concurrent, Multimedia, SVG, Image Formats and PDF installed. The application runs without Python, Node, Rust or WebView2.
 
-The optional npm commands `npm run dev`, `npm test` and `npm run build` call the same PowerShell script. The earlier app remains in `src` and `src-tauri`. Its npm commands are `legacy:dev` and `legacy:build`. Its WebView settings and sessions are separate from the native profile. No import or deletion is performed.
+The optional npm commands `npm run dev`, `npm test` and `npm run build` call the same PowerShell script. The earlier app remains in `src` and `src-tauri`. Its npm commands are `legacy:dev` and `legacy:build`.
+
+## One-time profile migration
+
+The native app saves preferences under `HKCU\Software\ZanesExplorer\ZanesExplorer`. Migration reads the old app's WebView2 local storage from a temporary copy. The converter accepts only recognized explorer keys. The source remains intact. The exported JSON and the backup contain private folder paths. Keep them outside the repository.
+
+For a new migration, close both apps first. The one-time export helper requires Node.js. The running explorer has no Node dependency. Skip this step if settings have already been imported. A new export refuses to overwrite an existing file. Reimporting replaces the corresponding native settings.
+
+```powershell
+npm.cmd install --prefix .native-sdk/profile-reader --ignore-scripts --no-audit --no-fund classic-level@3.0.0
+node tools/export-settings.cjs
+$profileFile = Join-Path $env:LOCALAPPDATA 'ZanesExplorer\legacy-profile.json'
+$exe = (Resolve-Path out\ZanesExplorer\ZanesExplorer.exe).Path
+foreach ($mode in '--import-legacy','--verify-legacy','--check-session') {
+    $p = Start-Process $exe -ArgumentList "$mode `"$profileFile`"" -WindowStyle Hidden -Wait -PassThru
+    if ($p.ExitCode) { throw "$mode failed with exit code $($p.ExitCode)" }
+}
+```
+
+The importer saves the previous native keys in a timestamped INI file beside the JSON. Verification writes `import-report.txt` there. The session check opens the saved paths, checks active tabs and pane visibility, and exits. It expects a saved two-pane session with accessible folders. These commands are for the migration itself. Subsequent changes to preferences and tabs can intentionally differ from the original export.
 
 ## Native architecture
 
@@ -54,5 +76,7 @@ The executable starts in `native/main.cpp`. The Qt event loop owns widgets, the 
 ## Verification
 
 The `-Test` switch exercises an isolated settings profile and temporary folders, including real file operations. See `native-results.txt` for individual assertions. A test rendering is written to `native-ui.png`. Windows font rendering requires the Windows platform plugin. The offscreen plugin can produce missing glyphs.
+
+For a two-minute load test, use `powershell -ExecutionPolicy Bypass -File build-native.ps1 -StressSeconds 120`. The test creates 10,000 temporary text files, 240 JPEGs, and copy targets inside an isolated directory under `out`. It measures listing and filter times, event-loop intervals, memory, handles and cache use. Copies are verified by SHA-256. The report is `out\performance.txt`. Fixture creation and cleanup take extra time.
 
 See [native coverage and limitations](FEATURES.md) before replacing an existing installation.

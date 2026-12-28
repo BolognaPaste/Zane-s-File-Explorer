@@ -142,8 +142,7 @@ int stressTest(int seconds) {
             l->table->clearSelection();
         }
         timer.restart();
-        l->tab().spec.query = "name:*99.txt";
-        l->refresh(false);
+        l->filterNow("name:*99.txt");
         if (!wait(loaded) || l->model->rowCount() != 100)
             return fail("filter");
         filters.append(timer.nsecsElapsed() / 1e6);

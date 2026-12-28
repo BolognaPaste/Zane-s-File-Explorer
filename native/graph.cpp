@@ -92,6 +92,7 @@ void Window::graph() {
     roots += pins;
     for (auto& drive : QDir::drives())
         roots.append(drive.absoluteFilePath());
+    roots.removeAll("::pc");
     roots.removeDuplicates();
     roots.removeAll(QString());
     for (int i = 0; i < qMin(40, int(roots.size())); ++i) {

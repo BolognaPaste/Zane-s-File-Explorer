@@ -88,6 +88,21 @@ static int selfTest() {
     CHECK(waitUntil([&] { return !l->loading && !right->loading && right->pending.isEmpty(); }));
     CHECK(window.dual && l->path() == a && right->path() == b);
     CHECK(l->model->rowCount() == 4 && right->model->dataSet.grid);
+    l->filterNow("*.txt");
+    CHECK(waitUntil([&] { return !l->loading; }));
+    CHECK(l->model->rowCount() == 1 && l->model->dataSet.items.first().name == "Read me.txt");
+    l->filterNow("");
+    CHECK(waitUntil([&] { return !l->loading; }));
+    CHECK(l->model->rowCount() == 4);
+    window.activate(l);
+    window.actions["Calculate folder sizes"]->trigger();
+    CHECK(waitUntil([&] { return window.running.isEmpty(); }));
+    CHECK(l->model->dataSet.items.first().measured && l->model->dataSet.items.first().size == 5);
+    window.actions["Flat view"]->trigger();
+    CHECK(waitUntil([&] { return !l->loading; }));
+    CHECK(l->model->dataSet.files == 3 && l->model->dataSet.folders == 0);
+    window.actions["Flat view"]->trigger();
+    CHECK(waitUntil([&] { return !l->loading; }));
     CHECK(l->table->rowHeight(0) == 23);
     l->toggle(l->model->dataSet.items.first());
     CHECK(waitUntil([&] { return !l->loading; }));
@@ -96,6 +111,21 @@ static int selfTest() {
     CHECK(waitUntil([&] { return right->pending.isEmpty(); }));
     CHECK(window.grab().save("native-ui.png"));
     CHECK(right->cache.size() >= 2);
+    l->pick({a + "/Budget.csv"});
+    window.activate(l);
+    window.setTheme("Dark");
+    window.actions["Details pane"]->trigger();
+    CHECK(waitUntil([&] {
+        return window.preview->isVisible() && window.preview->heading->text() == "Budget.csv" &&
+               !window.preview->image->pixmap().isNull();
+    }));
+    qApp->processEvents();
+    CHECK(window.preview->info->text().contains("Modified"));
+    CHECK(waitUntil([&] { return !l->resizeTimer.isActive() && !right->resizeTimer.isActive(); }));
+    qApp->processEvents();
+    CHECK(window.grab().save("native-ui-details.png"));
+    window.actions["Details pane"]->trigger();
+    window.setTheme("Light");
     l->table->selectAll();
     CHECK(l->selected().size() == 4);
     right->toggle(right->model->dataSet.items[0]);
@@ -103,6 +133,9 @@ static int selfTest() {
     right->format(1);
     CHECK(waitUntil([&] { return !right->loading; }));
     CHECK(right->table->rowHeight(0) == 23);
+    right->table->viewport()->grab();
+    CHECK(waitUntil([&] { return right->pending.isEmpty(); }));
+    CHECK(right->cache.size() >= 3);
     l->navigate(b);
     l->navigate(a);
     CHECK(waitUntil([&] { return !l->loading; }));
@@ -134,7 +167,7 @@ static int selfTest() {
     window.home();
     CHECK(l->isPC() && l->pc->isVisible() && !l->table->isVisible());
     CHECK(!QApplication::activeModalWidget() && right->path() == otherPath && right->table->isVisible());
-    CHECK(l->pc->topLevelItemCount() >= 2 && l->pc->topLevelItem(1)->childCount() > 0);
+    CHECK(l->cards.size() >= 7 && !l->pc->findChildren<QProgressBar*>().isEmpty());
     CHECK(!window.actions["New folder"]->isEnabled());
     l->go(-1);
     CHECK(l->path() == a);
@@ -239,6 +272,8 @@ static int selfTest() {
     {
         Window migrated;
         migrated.show();
+        migrated.resize(1330, 820);
+        migrated.split->setSizes({660, 660});
         CHECK(waitUntil([&] { return !migrated.left->loading; }));
         CHECK(migrated.dual && migrated.left->path() == a && migrated.left->tab().title == "Original");
         CHECK(migrated.right->isPC() && migrated.right->pc->isVisible() &&
@@ -247,8 +282,38 @@ static int selfTest() {
               migrated.left->table->rowHeight(0) == 22);
         CHECK(migrated.left->table->columnWidth(1) == 115 && !migrated.left->table->isColumnHidden(6));
         CHECK(migrated.pins.contains(b) && migrated.recent.contains(source));
+        CHECK(waitUntil([&] { return migrated.right->pcColumns == 2; }));
+        migrated.left->pick({a + "/Budget.csv"});
+        qApp->processEvents();
+        CHECK(migrated.left->space->geometry().right() < migrated.left->width());
+        CHECK(migrated.left->fileCount->width() >=
+              migrated.left->fileCount->fontMetrics().horizontalAdvance(migrated.left->fileCount->text()));
         CHECK(migrated.grab().save("native-ui-thispc.png"));
         auto p = migrated.right;
+        QPushButton* firstPlace = nullptr;
+        for (auto card : p->cards)
+            if (card->accessibleName() == "Home")
+                firstPlace = card;
+        CHECK(firstPlace != nullptr);
+        p->filterNow("home");
+        CHECK(!firstPlace->isHidden());
+        CHECK(p->cards.first()->isHidden());
+        p->filterNow("");
+        CHECK(!migrated.actions["Paste"]->isEnabled() || migrated.active == migrated.left);
+        migrated.activate(p);
+        CHECK(!migrated.actions["Paste"]->isEnabled());
+        auto oldSizes = migrated.split->sizes();
+        migrated.split->setSizes({1000, 320});
+        CHECK(waitUntil([&] { return p->pcColumns == 1; }));
+        migrated.split->setSizes(oldSizes);
+        CHECK(waitUntil([&] { return p->pcColumns == 2; }));
+        firstPlace->click();
+        CHECK(p->path() == QDir::homePath() && migrated.left->path() == a);
+        p->go(-1);
+        CHECK(p->isPC());
+        p->navigate(b);
+        p->go(-1);
+        CHECK(p->isPC() && migrated.left->path() == a);
         for (int n = 0; n < 1000; ++n)
             p->updateNav();
         CHECK(p->crumbs->findChildren<QToolButton*>().size() <= 5);
@@ -256,6 +321,31 @@ static int selfTest() {
     }
     log << "All native checks passed" << Qt::endl;
     return 0;
+}
+static int checkSession(QString source) {
+    int status = importProfile(source, true);
+    if (status)
+        return status;
+    QSettings prefs;
+    bool expectedRight = prefs.value("rightActive", false).toBool();
+    Window w;
+    w.show();
+    if (!waitUntil([&] { return !w.left->loading && !w.right->loading; }))
+        return 10;
+    if (w.dual != prefs.value("dual", true).toBool() || (w.active == w.right) != expectedRight)
+        return 11;
+    for (auto p : {w.left, w.right}) {
+        auto entries = prefs.value(p->key + "/tabs").toList();
+        if (entries.size() != p->states.size() || p->current != prefs.value(p->key + "/index").toInt())
+            return 12;
+        if (p->path() != entries[p->current].toMap()["path"].toString())
+            return 13;
+        if (p->isPC() && (!p->pc->isVisible() || p->table->isVisible()))
+            return 14;
+        if (!p->isPC() && !p->model->dataSet.error.isEmpty())
+            return 15;
+    }
+    return QApplication::activeModalWidget() ? 16 : 0;
 }
 int main(int argc, char** argv) {
     auto hr = OleInitialize(nullptr);
@@ -271,6 +361,8 @@ int main(int argc, char** argv) {
         auto args = app.arguments();
         if (args.size() == 3 && (args[1] == "--import-legacy" || args[1] == "--verify-legacy"))
             result = importProfile(args[2], args[1] == "--verify-legacy");
+        else if (args.size() == 3 && args[1] == "--check-session")
+            result = checkSession(args[2]);
         else if (args.value(1) == "--stress")
             result = stressTest(qBound(10, args.value(2, "120").toInt(), 1800));
         else if (app.arguments().contains("--self-test"))

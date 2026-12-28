@@ -1,4 +1,4 @@
-param([string]$Qt="$PSScriptRoot\.native-sdk\6.8.3\msvc2022_64",[switch]$Run,[switch]$Test,[switch]$Deploy,[switch]$Installer)
+param([string]$Qt="$PSScriptRoot\.native-sdk\6.8.3\msvc2022_64",[switch]$Run,[switch]$Test,[switch]$Deploy,[switch]$Installer,[ValidateRange(0,1800)][int]$StressSeconds=0)
 if ($Installer) { $Deploy=$true }
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
@@ -30,6 +30,12 @@ if ($Test) {
   $process=Start-Process -FilePath $exe -ArgumentList '--self-test' -PassThru -WindowStyle Hidden
   if (!$process.WaitForExit(60000) -or $process.ExitCode) { throw 'Native tests failed' }
  } finally { Remove-Item Env:\QT_QPA_PLATFORM, Env:\QT_QPA_PLATFORM_PLUGIN_PATH }
+}
+if ($StressSeconds -gt 0) {
+ $seconds=[Math]::Max(10,$StressSeconds)
+ $stress=Start-Process -FilePath $exe -ArgumentList '--stress',$seconds -PassThru -WindowStyle Hidden
+ if (!$stress.WaitForExit(($seconds+180)*1000) -or $stress.ExitCode) { throw 'Native load test failed. Check out\performance.txt' }
+ Get-Content out\performance.txt -Tail 7
 }
 if ($Installer) {
  $nsis="$env:USERPROFILE\AppData\Local\tauri\NSIS\makensis.exe"

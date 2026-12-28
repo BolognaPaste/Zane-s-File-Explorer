@@ -6,10 +6,11 @@ The primary executable is built from the C++ sources in `native/`. The historica
 
 | Area | Native behavior and remaining differences |
 | --- | --- |
-| Session | The native profile starts with Home and Downloads. Tabs, folder formats, shortcuts, references and preferences are saved independently. WebView2 local storage is never imported or modified. |
+| Session | New profiles start with Home and Downloads. An optional one-time migration imports preferences and saved tabs from a copy of the earlier application's local storage. Both apps maintain independent profiles afterward. |
 | Files | Windows Shell supplies progress, cancellation and collision handling. The optional queue is enabled initially. Undo checks modification times and avoids restoring over existing destinations. Permanent deletes, merges and overwrites have no guaranteed inverse. |
 | Recovery | If Windows declines recycling, the app stops the operation. For an unstarted batch with no queued jobs, the app can offer a same-drive move to local recovery storage. The user has to accept it. Tools → Recovery folder opens retained files. Windows recycle settings remain unchanged. |
-| Layout | The folder graph expands drives and folders, with up to 40 children per branch and 300 nodes total. The Home button opens a This PC dialog with shortcuts, drives, capacity and recent files. Preferences can place tabs above the files after restart. The native themes and grouping ranges differ from the Tauri version. |
+| Layout | The folder graph expands drives and folders, with up to 40 children per branch and 300 nodes total. Home opens This PC inside the current pane. It supports filtering, drive capacities, recent files, history and session restoration. The native themes and grouping ranges differ from the Tauri version. |
+| File lists | Use Flat view for recursive files, Calculate folder sizes for the Size column, or Select by pattern to select wildcard matches. Details supports creation time and extensions. Quick filters reuse the current listing when grouping and inline expansion are off. |
 | Media | Windows Shell providers and Qt image codecs supply thumbnails. Album detection uses local artwork and thumbnail providers. Availability of embedded covers, RAW images and video frames depends on installed providers. The native viewer uses Qt PDF and Qt Multimedia. |
 | Shell integration | The Windows context menu is available for one item. The app uses the Windows file clipboard, native drag and drop, Windows tar for ZIP and an optional WinRAR executable. External drag sources default to copy. |
 
