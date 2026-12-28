@@ -12,6 +12,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::fs;
 use tauri::Emitter;
+mod tools;
 
 type R<T> = Result<T, String>;
 
@@ -177,6 +178,8 @@ fn roots() -> Vec<String> {
 
 #[derive(Serialize)]
 struct Entry {
+    ctime: f64,
+    readonly: bool,
     name: String,
     hidden: bool,
     dir: bool,
@@ -210,12 +213,14 @@ async fn list(dir: String) -> R<Vec<Entry>> {
         for ent in fs::read_dir(&dir).map_err(e)?.flatten() {
             let own = ent.metadata();
             let md = if own.as_ref().map_or(false, |m| m.file_type().is_symlink()) { fs::metadata(ent.path()).or(own) } else { own };
+            let created = md.as_ref().map_or(0.0, |m| ms(m.created()));
+            let readonly = md.as_ref().is_ok_and(|m| m.permissions().readonly());
             let (d, s, m, h) = match md {
                 Ok(m) => (m.is_dir(), m.len(), ms(m.modified()), is_hidden(&m)),
                 Err(_) => (false, 0, 0.0, false),
             };
             let nm = ent.file_name().to_string_lossy().into_owned();
-            v.push(Entry { hidden: h || nm.starts_with('.'), name: nm, dir: d, size: if d { 0 } else { s }, mtime: m, sub: String::new() });
+            v.push(Entry { ctime: created, readonly, hidden: h || nm.starts_with('.'), name: nm, dir: d, size: if d { 0 } else { s }, mtime: m, sub: String::new() });
         }
         Ok(v)
     })
@@ -230,6 +235,8 @@ async fn list(dir: String) -> R<Vec<Entry>> {
 #[serde(rename_all = "camelCase")]
 struct SearchQ {
     terms: Vec<String>,
+    #[serde(default)]
+    exclude: Vec<String>,
     exts: Option<Vec<String>>,
     dirs: bool,
     files: bool,
@@ -296,7 +303,8 @@ fn search_walk(root: &Path, q: &SearchQ, tok: &AtomicU64, my: u64) -> R<Value> {
                 }
             }
             let low = nm.to_lowercase();
-            if !terms.iter().all(|t| low.contains(t.as_str())) {
+            if !terms.iter().all(|t| tools::matches_name(&low, t))
+                || q.exclude.iter().any(|t| tools::matches_name(&low, t)) {
                 continue;
             }
             let size = if is_dir { 0 } else { md.len() };
@@ -314,7 +322,7 @@ fn search_walk(root: &Path, q: &SearchQ, tok: &AtomicU64, my: u64) -> R<Value> {
             }
             // `name` stays the plain file name; `sub` is the folder it sits in, relative to the searched folder
             let sub = d.strip_prefix(root).map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
-            rows.push(Entry { name: nm, hidden, dir: is_dir, size, mtime: mt, sub });
+            rows.push(Entry { ctime: ms(md.created()), readonly: md.permissions().readonly(), name: nm, hidden, dir: is_dir, size, mtime: mt, sub });
         }
     }
     Ok(json!({ "rows": rows, "more": more }))
@@ -347,7 +355,9 @@ async fn pcinfo() -> Value {
             json!({ "p": p, "total": t, "free": f, "name": n })
         })
         .collect();
-    json!({ "places": known(), "drives": ds })
+    let initial = std::env::args_os().skip(1).collect::<Vec<_>>();
+    let folder = initial.first().filter(|x| *x == "--folder").and_then(|_| initial.get(1));
+    json!({ "places": known(), "drives": ds, "initial": folder.map(|x| x.to_string_lossy()) })
 }
 
 // ---------- Copy and move with progress ----------
@@ -501,6 +511,17 @@ fn xfer(items: Vec<String>, dest: String, mode: Option<String>, copying: bool, j
     let (mode, dest) = (mode.unwrap_or_default(), PathBuf::from(dest));
     let (mut done, mut gone) = (vec![], vec![]);
     let (mut err, mut stop): (Option<String>, bool) = (None, false);
+    // Reject aliases and ".." paths into the source before any conflict handling can
+    // recycle an existing target. This also covers paths from the Windows clipboard.
+    if let Ok(resolved) = dest.canonicalize() {
+        for item in &items {
+            let source = Path::new(item);
+            if source.is_dir() && source.canonicalize().is_ok_and(|p| resolved.starts_with(&p)) {
+                return json!({"done": [], "replaced": [], "cancelled": false,
+                    "error": "Cannot copy or move a folder into itself"});
+            }
+        }
+    }
     let vol = |p: &Path| p.components().next().map(|c| c.as_os_str().to_string_lossy().to_lowercase());
     for s in items.iter().filter(|s| copying || vol(Path::new(s)) != vol(&dest)) {
         scan(Path::new(s), j);
@@ -735,6 +756,10 @@ async fn rename(a: String, b: String) -> R<()> {
 
 #[tauri::command]
 async fn open_path(p: String) -> R<()> {
+    #[cfg(windows)]
+    if matches!(p.as_str(), "shell:NetworkPlacesFolder" | "shell:RecycleBinFolder") {
+        return Command::new("explorer.exe").arg(p).spawn().map(|_| ()).map_err(e);
+    }
     open::that(&p).map_err(e)
 }
 
@@ -1231,7 +1256,8 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             list, places, pcinfo, copy, mv, recycle, rm, mkdir, rename, open_path, read_text, clip, show, openwith,
             term, apps, openapp, dup, newfile, link, zip, unzip, props, rar, sendto_list, sendto, search, conflicts, place,
-            restore, watch, envx, cancel_job
+            restore, watch, envx, cancel_job, tools::files_clip, tools::files_read,
+            tools::duplicates, tools::stop_search, tools::new_window, tools::checksum, tools::photo_header
         ])
         .run(tauri::generate_context!())
         .expect("error while running Zane's File Explorer");
@@ -1305,6 +1331,22 @@ mod tests {
         assert_eq!(v["done"].as_array().unwrap().len(), 0);
         assert!(a.exists());
         let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn nested_destination_is_rejected_before_replacement() {
+        let d = tmp("nested");
+        let source = d.join("folder");
+        let nested = source.join("inner");
+        fs::create_dir_all(&nested).unwrap();
+        let existing = nested.join("folder");
+        fs::write(&existing, "keep").unwrap();
+        for copy in [true, false] {
+            let result = run(&[&source], &d.join("folder/../folder/inner"), "replace", copy, &mut Job::new(None));
+            assert!(result["error"].as_str().unwrap().contains("itself"));
+            assert_eq!(fs::read_to_string(&existing).unwrap(), "keep");
+        }
+        fs::remove_dir_all(d).unwrap();
     }
 
     #[test]

@@ -1,6 +1,8 @@
 # Zane's File Explorer
 
-A fast, two-pane file manager for Windows with a deep-space look. It takes the handiest parts of Windows File Explorer and Directory Opus and puts them in one small app.
+A Windows file manager with two independent file displays in one window. The blue address bar marks the source. Select a file and use **Copy Files** or **Move** to send it to the other pane. Click either pane or press **Tab** to switch sides.
+
+The default layout uses compact rows, folder tabs at the bottom and a draggable divider. Double-click the divider to reset it. Open **Layout → Navigation pane** for the folder tree, or **Layout → Link navigation** to follow matching subfolders. Drag folders to the Favorites bar to pin them.
 
 ## Download
 
@@ -19,9 +21,13 @@ The installer isn't code-signed, so Windows may show a SmartScreen warning. Clic
 - **Big copies show progress**, with time left and a Cancel button.
 - **Thumbnails and previews** for images, video, audio, PDFs, text and Markdown.
 - **Remembers things.** Your tabs, and each folder's sort order and view.
-- **Two themes:** Deep space (dark) and Bright hull (light).
+- **Appearance.** Light, dark, Windows system colors, and the original space theme. Right-click a column heading to customize Details view.
+- **Tabs.** Drag to reorder, or right-click a tab to rename, color, lock or save a group.
+- **Photo details.** Hover for a preview and available camera metadata, or choose Slideshow.
+- **Tools.** Find duplicate files, review changes between two folders, save searches and organize references into collections.
+- **Clipboard.** Cut and copy file paths as Windows file selections. Enable the optional transfer queue in Settings.
 
-Every keyboard shortcut is listed in **Settings → Keyboard and mouse**.
+Find shortcuts in **Settings → Keyboard and mouse** and assign additional ones under **Settings → Customize**. See the [feature comparison and limitations](FEATURES.md).
 
 ## Build it yourself
 
@@ -49,4 +55,6 @@ You need Windows 10 or 11.
 
 ## How it's made
 
-Built with [Tauri 2](https://tauri.app). The window is a single HTML file (`src/index.html`), and the file operations are in Rust (`src-tauri/src/main.rs`).
+Built with [Tauri 2](https://tauri.app). The frontend starts at `src/index.html`. Rust file operations live in `src-tauri/src/main.rs` and `src-tauri/src/tools.rs`.
+
+Run `cargo test --manifest-path src-tauri/Cargo.toml` for native tests. Run `node tests/ui.cjs` for headless UI checks with sample data and an isolated Chrome or Edge profile. Set `CHROME` to the browser executable if it is installed elsewhere. Screenshots are saved under `src-tauri/target/ui-checks`.

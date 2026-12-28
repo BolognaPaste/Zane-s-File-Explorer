@@ -235,26 +235,26 @@ dialog button:disabled{opacity:.4;cursor:default;filter:none}
 .sbtn{height:32px;padding:0 16px;background:var(--bg3);border:1px solid var(--ln);color:var(--tx);cursor:pointer;font:500 12px var(--fc);text-transform:uppercase;letter-spacing:.1em;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
 .sbtn:hover{border-color:var(--ac);color:var(--act)}
 .ks{display:grid;grid-template-columns:auto 1fr;gap:9px 22px;padding:16px 18px;font-size:12px}.ks kbd{font:11.5px var(--mono);color:var(--act);white-space:nowrap}
-</style>
+</style><link rel=stylesheet href="modern.css"><link rel=stylesheet href="display.css">
 <div id=sky><i></i><i></i><i></i></div>
 <div id=top>
-<i data-ic=orbit class=logo title="Zane's File Explorer"></i><button id=bs class="ib on" title="Sidebar"><i data-ic=side></i></button><span class=sep></span>
-<button class=tbtn data-m=new title="Create a new folder or file"><i data-ic=plus></i><span>New</span><i data-ic=dn class=dn></i></button><span class=sep></span>
-<button class=ib data-a=clipcut title="Cut (Ctrl+X)"><i data-ic=cut></i></button><button class=ib data-a=clipcopy title="Copy (Ctrl+C)"><i data-ic=copy></i></button><button class=ib data-a=paste title="Paste (Ctrl+V)"><i data-ic=paste></i></button><button class=ib data-a=ren title="Rename (F2)"><i data-ic=ren></i></button><button class=ib data-a=del title="Delete (Del)"><i data-ic=trash></i></button><span class=sep></span>
-<button class=tbtn data-m=sort title="Sort and group"><i data-ic=sort></i><span>Sort</span><i data-ic=dn class=dn></i></button><button class=tbtn data-m=view title="Layout and what to show"><i data-ic=view></i><span>View</span><i data-ic=dn class=dn></i></button><button class=ib data-m=more title="More"><i data-ic=more></i></button>
+<button class=menutext data-m=file>File</button><button class=menutext data-m=edit>Edit</button><button class=menutext data-m=more>Tools</button><button id=bg class=menutext title="Settings (Ctrl+,)">Settings</button><span class=grow></span>
+<button class=menutext data-m=view>View<i data-ic=dn class=dn></i></button><button class=ib data-display=0 title="Details (Ctrl+Shift+6)"><i data-ic=list></i></button><button class=ib data-display=96 title="Thumbnails (Ctrl+Shift+3)"><i data-ic=view></i></button><span class=sep></span><button class=menutext data-m=sort>Sort<i data-ic=dn class=dn></i></button><button class=menutext data-m=folder>Folder<i data-ic=dn class=dn></i></button><span class=sep></span>
+<button class=menutext data-m=layout>Layout<i data-ic=dn class=dn></i></button><button id=bs class=ib title="Navigation pane (Ctrl+Shift+B)"><i data-ic=side></i></button><button id=split class=ib title="Dual panes (Ctrl+Shift+D)"><i data-ic=panes></i></button><button id=bp class=ib title="Preview pane (Alt+P)"><i data-ic=prev></i></button>
+<span class=sep></span><button class=ib data-a=clipcut title="Cut (Ctrl+X)"><i data-ic=cut></i></button><button class=ib data-a=clipcopy title="Copy (Ctrl+C)"><i data-ic=copy></i></button><button class=ib data-a=paste title="Paste (Ctrl+V)"><i data-ic=paste></i></button>
 <span class=grow></span>
-<label class=search><i data-ic=search></i><input id=qs spellcheck=false autocomplete=off placeholder="Filter, or Enter to search subfolders" title="Type to filter this folder. Press Enter to search this folder and everything inside it (Ctrl+F). Esc clears.&#10;&#10;kind:picture  video  audio  document  code  archive  program  folder  file&#10;size:>10MB   size:<500KB   size:1MB..10MB&#10;ext:png,jpg&#10;modified:today  yesterday  week  month  year  30d  >2024-01-01&#10;Any other words must appear in the file name."></label>
-<button id=bp class="ib on" title="Preview pane (Alt+P)"><i data-ic=prev></i></button><button id=bg class=ib title="Settings (Ctrl+,)"><i data-ic=gear></i></button>
+<div class=search><i data-ic=search></i><input id=qs spellcheck=false autocomplete=off placeholder="Search files and folders" title="Type to filter this folder. Press Enter to search this folder and everything inside it (Ctrl+F). Esc clears.&#10;&#10;kind:picture  video  audio  document  code  archive  program  folder  file&#10;size:>10MB   size:<500KB   size:1MB..10MB&#10;ext:png,jpg&#10;modified:today  yesterday  week  month  year  30d  >2024-01-01&#10;Any other words must appear in the file name."><button class=ib id=qclear title="Clear search (Esc)" hidden><i data-ic=x></i></button><button class=ib id=qfilter title="Search options"><i data-ic=filter></i></button></div>
+</div><div id=actions role=toolbar aria-label="File actions"><div id=rail></div><button class=opbtn data-a=ren title="Rename (F2)"><i data-ic=ren></i><span>Rename</span></button><span class=sep></span><button class=opbtn data-a=mk title="New folder (Ctrl+Shift+N)"><i data-ic=folder></i><span>New Folder</span></button><button class="ib extra" data-m=new title="New file or folder"><i data-ic=dn></i></button><button class=opbtn data-a=del title="Delete (Del)"><i data-ic=trash></i><span>Delete</span></button><span class=sep></span><button class=opbtn data-m=archives title="Archive files"><i data-ic=zip></i><span>Archive Files</span><i data-ic=dn class=dn></i></button><button class=opbtn data-cmd=props title="Properties (Alt+Enter)"><i data-ic=info></i><span>Properties</span></button><button class=opbtn data-cmd=slide title="Slideshow"><i data-ic=pics></i><span>Slideshow</span></button><span class=grow></span><button class=opbtn data-cmd=help title="Keyboard shortcuts"><i data-ic=info></i><span>Help</span></button></div><div id=hoverInfo hidden></div><div id=favbar>
 </div>
 <div id=app>
-<div id=side></div><div class=gut id=g1 title="Drag to resize the sidebar. Double-click to reset"></div>
-<div id=mid><div id=panes><div class=pane id=p0></div><div class=gut id=g2 title="Drag to resize the panes. Double-click to reset"></div><div class=pane id=p1></div></div></div>
-<div id=pv></div></div>
+<div id=side aria-label="Navigation" role=navigation></div><div class=gut id=g1 title="Drag to resize the sidebar. Double-click to reset"></div>
+<div id=mid><div id=panes><div class=pane id=p0></div><div class=gut id=g2 title="Drag to resize panes. Double-click to balance"></div><div class=pane id=p1></div></div></div>
+<div class=gut id=g3 title="Resize preview"></div><div id=pv></div></div><dialog id=tool></dialog>
 <dialog id=dlg><form method=dialog><div id=dm></div><input id=di><menu></menu></form></dialog><dialog id=rnd></dialog><div id=dg></div>
 <div id=gv><canvas id=gc></canvas><button id=gx><i data-ic=x></i>Close</button><div id=gp><b>Graph view</b><label><input type=checkbox id=gf> Include files</label><label>Repel force<input type=range id=gr min=500 max=8000 value=2500></label><label>Link distance<input type=range id=gd min=30 max=160 value=60></label></div><div id=gt>Click a node to expand it. Double-click to open it. Scroll to zoom. Esc to close.</div></div>
-<div id=sv></div><div id=cm></div><div id=cs></div><div id=toast></div><div id=jobs></div>
+<div id=sv></div><div id=cm></div><div id=cs></div><div id=toast role=status></div><div id=jobs></div>
 <script>
-const{invoke,convertFileSrc}=window.__TAURI__.core,C={list:['dir'],places:[],pcinfo:[],copy:['items','dest','mode','job'],move:['items','dest','mode','job'],cancel_job:['job'],trash:['items'],conflicts:['items','dest'],place:['pairs','copying'],restore:['items'],watch:['dirs'],envx:['s'],mkdir:['p'],rename:['a','b'],open:['p'],read:['p'],clip:['t'],show:['p'],openwith:['p'],apps:['ext'],openapp:['exe','p'],term:['d'],dup:['p'],newfile:['p'],link:['p','d'],zip:['items','out'],unzip:['z','d'],props:['p'],rm:['items'],rar:['args'],sendto_list:[],sendto:['id','items'],search:['dir','q','slot']},RN={move:'mv',trash:'recycle',open:'open_path',read:'read_text'};
+const{invoke,convertFileSrc}=window.__TAURI__.core,C={photo_header:['p'],files_clip:['items','cut'],files_read:['clear'],new_window:['dir'],duplicates:['dir','hidden','slot'],stop_search:['slot'],checksum:['p'],list:['dir'],places:[],pcinfo:[],copy:['items','dest','mode','job'],move:['items','dest','mode','job'],cancel_job:['job'],trash:['items'],conflicts:['items','dest'],place:['pairs','copying'],restore:['items'],watch:['dirs'],envx:['s'],mkdir:['p'],rename:['a','b'],open:['p'],read:['p'],clip:['t'],show:['p'],openwith:['p'],apps:['ext'],openapp:['exe','p'],term:['d'],dup:['p'],newfile:['p'],link:['p','d'],zip:['items','out'],unzip:['z','d'],props:['p'],rm:['items'],rar:['args'],sendto_list:[],sendto:['id','items'],search:['dir','q','slot']},RN={move:'mv',trash:'recycle',open:'open_path',read:'read_text'};
 const fsx=new Proxy({},{get:(_,n)=>(...a)=>invoke(RN[n]||n,Object.fromEntries(C[n].map((k,i)=>[k,a[i]]))).then(v=>({ok:true,v}),x=>({ok:false,e:String(x)}))});
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Full path of a row. Search results sit in subfolders (r.sub); a normal listing has none.
@@ -309,29 +309,29 @@ const TN={txt:'Text document',md:'Markdown note',pdf:'PDF document',exe:'Applica
 const typeName=r=>{if(r.dir)return'Folder';const x=ext(r.name);return!x?'File':TN[x]||`${x.toUpperCase()} ${KN[kindOf(r.name)]||'file'}`};
 const IMG=/^(png|jpe?g|gif|webp|svg|bmp|ico|avif)$/,VID=/^(mp4|webm|mov|m4v|ogv)$/,AUD=/^(mp3|wav|flac|ogg|oga|m4a|aac|opus)$/,TXT=/^(md|txt|json|js|ts|css|html|py|log|csv|xml|ya?ml|ini|cfg|bat|ps1|sh|cs|java|c|cpp|h|rs|go|toml)$/;
 
-const CD={name:null,size:84,type:130,mtime:160},CK=['name','size','type','mtime'],W={...CD};
+const CD={name:null,size:78,type:94,mtime:147,ctime:176,extension:94,attributes:68,location:210},CK=Object.keys(CD),W={...CD};
 try{const o=JSON.parse(localStorage.getItem('vo.cols')||'{}');for(const k in CD)if(typeof o[k]==='number'&&o[k]>=40&&o[k]<=3000)W[k]=o[k]}catch{}
-const colApply=()=>{const r=document.documentElement.style;r.setProperty('--gc',`${W.name?W.name+'px':'minmax(160px,1fr)'} ${W.size}px ${W.type}px ${W.mtime}px`);r.setProperty('--tw',((W.name||160)+W.size+W.type+W.mtime+16)+'px')},colSave=()=>{try{localStorage.setItem('vo.cols',JSON.stringify(W))}catch{}};
-const LY0={side:220,split:.5},LY={...LY0};
-try{const o=JSON.parse(localStorage.getItem('vo.layout')||'{}');if(typeof o.side==='number'&&o.side>=140&&o.side<=600)LY.side=o.side;if(typeof o.split==='number'&&o.split>=.15&&o.split<=.85)LY.split=o.split}catch{}
+const colApply=()=>{const r=document.documentElement.style;applyColumns(r)},colSave=()=>{try{localStorage.setItem('vo.cols',JSON.stringify(W))}catch{}};
+const LY0={side:210,preview:310,split:.5},LY={...LY0};
+try{const o=JSON.parse(localStorage.getItem('vo.layout')||'{}');if(typeof o.side==='number'&&o.side>=140&&o.side<=600)LY.side=o.side;if(o.preview>=220&&o.preview<=650)LY.preview=+o.preview;if(typeof o.split==='number'&&o.split>=.15&&o.split<=.85)LY.split=o.split}catch{}
 const laySave=()=>{try{localStorage.setItem('vo.layout',JSON.stringify(LY))}catch{}};
-function layApply(){document.documentElement.style.setProperty('--sw',LY.side+'px');$('#panes').style.gridTemplateColumns=S.dual?`${Math.round(LY.split*1000)}fr 5px ${Math.round((1-LY.split)*1000)}fr`:'1fr';$('#g2').style.display=S.dual?'':'none'}
-const SD={start:'pc',restore:true,single:false,dual:true,prev:true,live:true,dblUp:true,hidden:false,ext:true,ff:true,rem:true,sortk:'name',asc:true,confirmTrash:true,confirmPerm:true,theme:'system',motion:true,density:'28',fs:'13',accent:'#38d6ff',h24:false,dec:false,chk:false,groupby:'none'};
-const S={...SD};try{const o=JSON.parse(localStorage.getItem('vo.settings')||'{}');for(const k in SD)if(typeof o[k]===typeof SD[k])S[k]=o[k]}catch{}
+function layApply(){applyLayout()}
+const SD={start:'Home',rightStart:'Downloads',bottomTabs:true,restore:true,single:false,favbar:true,tips:true,dual:true,prev:false,details:false,stacked:false,sidebar:false,classic:false,recent:true,windowsKeys:false,queue:false,striped:false,live:true,dblUp:true,hidden:false,ext:true,ff:true,rem:true,sortk:'name',asc:true,confirmTrash:true,confirmPerm:true,theme:'light',motion:true,density:'22',fs:'13',accent:'#3875ed',h24:false,dec:false,chk:false,groupby:'none'};
+let legacyLayout=false;const S={...SD};try{const o=JSON.parse(localStorage.getItem('vo.settings')||'{}');legacyLayout=!('rightStart' in o);if(legacyLayout)Object.assign(o,{dual:true,prev:false,theme:'light',density:'22',start:o.start==='pc'?'Home':o.start||SD.start});for(const k in SD)if(typeof o[k]===typeof SD[k])S[k]=o[k]}catch{}
 if(!/^#[0-9a-f]{6}$/i.test(S.accent))S.accent=SD.accent;
 // Row heights changed from 20/24/30 to 22/28/34; older saved values move to the matching new one
 S.density={'20':'22','24':'28','30':'34'}[S.density]||(['22','28','34'].includes(S.density)?S.density:SD.density);if(!['system','dark','light'].includes(S.theme))S.theme=SD.theme;
-// The space theme's default accent replaced the old purple one
-if(S.accent==='#8b6cef')S.accent=SD.accent;
+
+
 const sSave=()=>{try{localStorage.setItem('vo.settings',JSON.stringify(S))}catch{}};
 const RISKY=/^(exe|bat|cmd|com|scr|ps1|lnk|msi|vbs|vbe|js|jse|wsf|hta|jar|reg|dll|cpl|pif)$/;
 const dn=r=>S.ext||r.dir||RISKY.test(ext(r.name))?r.name:r.name.replace(/(.)\.[^.]+$/,'$1');
 const SC=[
 ['General',[
-['start','sel','Start location','Where new panes open',[['pc','This PC'],['Desktop','Desktop'],['Documents','Documents'],['Downloads','Downloads'],['Home','Home folder']]],
-['restore','tog','Reopen tabs from last time','Start with the folders and tabs you had open when you closed the app'],
+...['start','rightStart'].map((k,i)=>[k,'sel',i?'Right start folder':'Left start folder','Used when there are no saved tabs',[['pc','This PC'],['Desktop','Desktop'],['Documents','Documents'],['Downloads','Downloads'],['Pictures','Pictures'],['Music','Music'],['Videos','Videos'],['Home','Home folder']]]),
+['queue','tog','Queue file transfers','Process copies and moves one at a time in this window'],['restore','tog','Reopen tabs from last time','Start with the folders and tabs you had open when you closed the app'],
 ['single','tog','Single-click to open','Click a name to open it. Click anywhere else on the row to just select it'],
-['dual','tog','Dual-pane layout','Show two panes side by side. Turn off for one pane'],
+['dual','tog','Dual-pane layout','Show a second folder for transfers and comparisons'],['favbar','tog','Favorites bar','Show pinned folders above the file displays'],['tips','tog','File information on hover','Show image previews and photo metadata in a tooltip'],['bottomTabs','tog','Folder tabs at the bottom','Keep each set of tabs next to its status bar'],['stacked','tog','Stack panes vertically','Place the second folder below the first'],['windowsKeys','tog','Windows navigation keys','F5 refreshes, F6 cycles focus and Backspace goes back. Use the file menu for pane transfers.'],['recent','tog','Remember recent files','List files opened here on This PC. Switching this off clears this history.'],
 ['prev','tog','Preview pane','Show a preview of the selected file on the right (Alt+P)'],
 ['live','tog','Refresh automatically','Update the list as soon as files are added, changed or removed, even by other programs'],
 ['dblUp','tog','Double-click empty space to go up','Double-click below the files to open the parent folder']]],
@@ -348,15 +348,15 @@ const SC=[
 ['confirmTrash','tog','Confirm before moving to the Recycle Bin','Ask first when you press Delete'],
 ['confirmPerm','tog','Confirm permanent delete','Recommended. Shift+Delete cannot be undone']]],
 ['Appearance',[
-['theme','sel','Theme','Deep space, a bright hull, or follow the Windows light and dark setting',[['system','Match Windows'],['dark','Deep space'],['light','Bright hull']]],
+['theme','sel','Theme','Choose a color scheme',[['system','Match Windows'],['dark','Dark'],['light','Light']]],['classic','tog','Space theme','Bring back the original Deep space and Bright hull styling'],['striped','tog','Alternating rows','Lightly shade every other item in Details view'],
 ['motion','tog','Moving starfield','Stars drift slowly behind the panels. Turn off to keep them still'],
-['density','sel','Row height','How tightly files are packed',[['22','Compact'],['28','Default'],['34','Comfortable']]],
+['density','sel','Row height','How tightly files are packed',[['22','Compact'],['28','Standard'],['34','Comfortable']]],
 ['fs','sel','Text size','Size of text across the app',[['12','Small'],['13','Default'],['14','Large'],['16','Extra large']]],
 ['accent','col','Accent color','Used for selection, tabs and folders'],
 ['h24','tog','24-hour clock','Show 15:30 instead of 3:30 PM'],
 ['dec','tog','Decimal file sizes','1 KB = 1000 bytes (as on macOS) instead of 1024']]]];
 // "Match Windows" follows the system light or dark setting, also when it changes while the app is open
-const MQL=matchMedia('(prefers-color-scheme: light)'),ACS=['#38d6ff','#5b8cff','#a97bff','#ff5fd2','#ff5d7a','#ffb84d','#3df5b0'];MQL.addEventListener('change',()=>{if(S.theme==='system')sApply()});
+const MQL=matchMedia('(prefers-color-scheme: light)'),ACS=['#3875ed','#38d6ff','#5b8cff','#a97bff','#ff5fd2','#ff5d7a','#ffb84d','#3df5b0'];MQL.addEventListener('change',()=>{if(S.theme==='system')sApply()});
 // ---------- Starfield ----------
 // Three 512px tiles of random stars, drawn once. The sky's layers repeat them and drift at different speeds (see #sky in the styles).
 function stars(){const R=document.documentElement.style;[[260,.55,1],[90,.85,1.5],[22,1,2.3]].forEach(([n,a,s],k)=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
@@ -365,28 +365,28 @@ if(k===2){const g=x.createRadialGradient(X,Y,0,X,Y,r*6);g.addColorStop(0,'rgba(1
 x.globalAlpha=a*(.35+Math.random()*.65);x.fillStyle=t<.1?'#ffd6a0':t<.3?'#a9d6ff':'#fff';x.beginPath();x.arc(X,Y,r,0,7);x.fill()}R.setProperty('--st'+(k+1),`url(${c.toDataURL()})`)})}
 function sApply(){const R=document.documentElement,r=R.style,n=parseInt(S.accent.slice(1),16),c=`${n>>16&255},${n>>8&255},${n&255}`;R.dataset.theme=S.theme==='light'||S.theme==='system'&&MQL.matches?'light':'dark';const lt=R.dataset.theme==='light';
 r.setProperty('--ac',S.accent);r.setProperty('--ab',`rgba(${c},${lt?.16:.22})`);r.setProperty('--ah',`rgba(${c},${lt?.07:.1})`);r.setProperty('--glow',`rgba(${c},${lt?.3:.45})`);r.setProperty('--rh',S.density+'px');
-document.body.style.fontSize=S.fs+'px';document.body.classList.toggle('single',S.single);document.body.classList.toggle('still',!S.motion);
+applyAppearance();document.body.style.fontSize=S.fs+'px';document.body.classList.toggle('single',S.single);document.body.classList.toggle('still',!S.motion);
 layApply();$('#p1').style.display=S.dual?'':'none';if(!S.dual&&A===1)setA(0);
-showPrev=S.prev;$('#pv').hidden=!showPrev;$('#bp').classList.toggle('on',showPrev)}
+showPrev=S.prev;$('#g3').hidden=$('#pv').hidden=!showPrev;$('#bp').classList.toggle('on',showPrev)}
 function sRender(){$('#sv').innerHTML=`<div class=wrap><div class=top><div><h2>Settings</h2><div class=sub>Changes apply right away and are saved on this computer.</div></div><div><button class=sbtn id=sr>Reset to defaults</button> <button class=sbtn id=sc>Close</button></div></div>`+
 SC.map(([t,rows])=>`<h3>${t}</h3><div class=sg>`+rows.map(([k,ty,l,d,o])=>`<div class=sr><div><b>${esc(l)}</b><small>${esc(d)}</small></div>`+
 (ty==='tog'?`<label class=sw><input type=checkbox data-opt=${k}${S[k]?' checked':''}><i></i></label>`:ty==='col'?`<span class=acs>${ACS.map(c=>`<button data-acc="${c}" class="${S.accent===c?'on':''}" style="background:${c}" title="${c}"></button>`).join('')}<input type=color data-opt=${k} value="${S[k]}" title="Pick any color"></span>`:`<select data-opt=${k}>${o.map(([v,n])=>`<option value="${v}"${S[k]===v?' selected':''}>${n}</option>`).join('')}</select>`)+`</div>`).join('')+`</div>`).join('')+
-`<h3>Keyboard and mouse</h3><div class="sg ks">${KS.map(([k,d])=>`<kbd>${esc(k)}</kbd><span>${esc(d)}</span>`).join('')}</div></div>`}
+`<h3>Commands</h3><div class="sg sr"><div><b>Toolbar and shortcuts</b><small>Choose visible buttons and assign keyboard shortcuts.</small></div><button class=sbtn id=custom>Customize</button></div><h3>Keyboard and mouse</h3><div class="sg ks">${KS.map(([k,d])=>`<kbd>${esc(k)}</kbd><span>${esc(d)}</span>`).join('')}</div></div>`}
 const KS=[['Ctrl+L, Alt+D, F4','Type a path in the address bar. Click empty space in the path bar too'],['Alt+Left / Alt+Right / Alt+Up','Back, forward, parent folder (mouse side buttons also work)'],['Backspace','Parent folder'],['Type letters','Jump to the first item that starts with them'],
 ['Ctrl+T / Ctrl+W / Ctrl+Shift+T','New tab, close tab, reopen closed tab'],['Ctrl+Tab, Ctrl+1 to 9','Next tab, go to tab'],['Middle-click','Open a folder in a new tab, or close a tab'],['Tab','Switch between panes'],
 ['F2','Rename in place (Tab moves to the next item). With several items selected, batch rename'],['Ctrl+Shift+N, F7','New folder'],['Ctrl+Z / Ctrl+Y','Undo / redo rename, move, copy, delete and new items'],['Ctrl+C / Ctrl+X / Ctrl+V','Copy, cut, paste'],['Ctrl+Shift+C','Copy as path, with quotes'],
 ['F5 / F6','Copy / move to the other pane'],['Drag','Move on the same drive, copy to another drive. Hold Ctrl to copy, Shift to move, Alt for a shortcut'],['Drag out of the window','Drop files into another app, such as a browser, chat or email (they get a copy)'],['Drag on empty space','Select with a box'],['Space, Ctrl+Space','Select or unselect the focused item'],['Ctrl+Arrow keys','Move focus without changing the selection'],
 ['Ctrl+F, Ctrl+E, F3','Filter or search'],['Ctrl+H','Show or hide hidden files'],['Ctrl+mouse wheel','Switch between details and thumbnails, and resize thumbnails'],['Ctrl+Shift+1, 2, 3, 4 / 6','Extra large, large, medium, small thumbnails / details'],
 ['Alt+P','Preview pane'],['Alt+Enter','Properties'],['Shift+F10, Menu key','Right-click menu for the focused item'],['Ctrl+G','Graph view'],['Ctrl+,','Settings']];
-function sChanged(k){if(!/^#[0-9a-f]{6}$/i.test(S.accent))S.accent=SD.accent;sSave();sApply();
+function sChanged(k){if(!/^#[0-9a-f]{6}$/i.test(S.accent))S.accent=SD.accent;if(k==='recent'&&!S.recent)clearRecent();sSave();sApply();
 if(k==='sortk'||k==='asc'||k==='groupby'||k==='*'){VW={};vwStore()}
 if(k==='sortk'||k==='asc'||k==='*')panes.forEach(P=>P.tabs.forEach(t=>{t.sk=S.sortk;t.asc=S.asc}));
 if(k==='groupby'||k==='*')panes.forEach(P=>P.tabs.forEach(t=>t.gb=S.groupby));if(k==='live'||k==='dual')watchSync();
-if(!['accent','density','fs','theme','motion'].includes(k))panes.forEach((P,i)=>{const t0=P.t;P.tabs.forEach((_,j)=>{P.t=j;go(i,cur(i).p,false)});P.t=t0});if(k==='hidden'||k==='*')treeRefresh()}
+if(!['accent','density','fs','theme','motion','classic','favbar','tips','bottomTabs','queue','striped','windowsKeys','stacked','prev','sidebar','dual'].includes(k))panes.forEach((P,i)=>{const t0=P.t;P.tabs.forEach((_,j)=>{P.t=j;go(i,cur(i).p,false)});P.t=t0});if(k==='dual'){tabShow(0);if(S.dual)tabShow(1)}if(k==='hidden'||k==='*')treeRefresh()}
 function sOpen(){sRender();$('#sv').style.display='block'}
 function sClose(){$('#sv').style.display='none'}
 $('#sv').addEventListener('input',e=>{const k=e.target.dataset.opt;if(!k)return;S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;sChanged(k)});
-$('#sv').addEventListener('click',e=>{const ac=e.target.closest('[data-acc]');if(ac){S.accent=ac.dataset.acc;sChanged('accent');sRender();return}if(e.target.id==='sc')sClose();else if(e.target.id==='sr'){Object.assign(LY,LY0);laySave();Object.assign(W,CD);colApply();colSave();Object.assign(S,SD);sChanged('*');sRender()}});
+$('#sv').addEventListener('click',e=>{const ac=e.target.closest('[data-acc]');if(ac){S.accent=ac.dataset.acc;sChanged('accent');sRender();return}if(e.target.id==='custom')customize();else if(e.target.id==='sc')sClose();else if(e.target.id==='sr'){Object.assign(LY,LY0);laySave();resetCommands();resetColumns();Object.assign(W,CD);colApply();colSave();Object.assign(S,SD);sChanged('*');sRender()}});
 const panes=[0,1].map(()=>({tabs:[],t:0}));let A=0,showPrev=true;const cur=i=>panes[i].tabs[panes[i].t];
 function toast(m,ok){const t=$('#toast');t.textContent=m;t.className=ok?'ok':'';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
 function dlgBtns(b){$('#dlg menu').innerHTML=b.map(([v,l],n)=>`<button value=${v}${n?'':' class=pri'}>${esc(l)}</button>`).join('')}
@@ -394,8 +394,8 @@ function dlgBtns(b){$('#dlg menu').innerHTML=b.map(([v,l],n)=>`<button value=${v
 function choose(msg,b){dlgBtns([...b,['cancel','Cancel']]);return new Promise(res=>{const d=$('#dlg');$('#dm').textContent=msg;$('#di').style.display='none';d.onclose=()=>res(d.returnValue&&d.returnValue!=='cancel'?d.returnValue:null);d.returnValue='';d.showModal()})}
 function ask(msg,val,dng){dlgBtns([['ok','OK'],['cancel','Cancel']]);return new Promise(res=>{const d=$('#dlg'),i=$('#di');$('#dm').textContent=msg;i.style.display=val==null?'none':'';i.value=val??'';d.onclose=()=>res(d.returnValue==='ok'?(val==null?true:i.value.trim()||null):null);d.returnValue='';d.showModal();if(dng)d.querySelector('button[value=cancel]').focus();if(val!=null){i.focus();i.select()}})}
 // Each › opens a menu of the subfolders of the crumb before it, like Explorer
-function crumbs(p){const sep=x=>`<i data-bs="${esc(x)}" title="Subfolders">${ic('chev')}</i>`;let h=ic(p==='::pc'?'pc':/^[A-Za-z]:[\\/]?$/.test(p)?'drive':'folder','pico')+'<i class=pel hidden title="More folders">…</i><span data-go="::pc">This PC</span>',a='::pc';if(p==='::pc')return h+sep(a);const s=sepOf(p),w=/^[A-Za-z]:/.test(p);
-p.split(s).filter(Boolean).forEach((x,i)=>{h+=sep(a);a=i?join(a,x):w?x+s:s+x;h+=`<span data-go="${esc(a)}">${esc(x)}</span>`});return h+sep(a)}
+function crumbs(p){const sep=x=>`<i data-bs="${esc(x)}" title="Subfolders">${ic('chev')}</i>`;let h=ic(p==='::pc'?'pc':/^[A-Za-z]:[\\/]?$/.test(p)?'drive':'folder','pico')+'<i class=pel hidden title="More folders">…</i><span data-go="::pc">This PC</span>',a='::pc';if(p==='::pc')return h+sep(a);const s=sepOf(p),unc=p.startsWith('\\\\'),w=/^[A-Za-z]:/.test(p);
+p.split(s).filter(Boolean).forEach((x,i)=>{h+=sep(a);a=i?join(a,x):w?x+s:unc?s+s+x:s+x;h+=`<span data-go="${esc(a)}">${esc(x)}</span>`});return h+sep(a)}
 // A path too long for its box hides its first folders behind "…" (a menu of them), so the current folder always shows
 function fitCrumbs(pa){if(!pa||pa.querySelector('.adr'))return;const k=[...pa.querySelectorAll(':scope>span,:scope>[data-bs]')],el=pa.querySelector('.pel');k.forEach(x=>x.style.display='');if(el)el.hidden=true;pa.classList.add('fit');
 for(let n=0;pa.scrollWidth>pa.clientWidth&&n<k.length-2;n+=2){k[n].style.display=k[n+1].style.display='none';if(el)el.hidden=false}pa.classList.remove('fit')}
@@ -414,20 +414,20 @@ return{o:-b,l:DAYB[b]}}
 // One collator for every name comparison; localeCompare with options builds a new one on each call
 const NC=new Intl.Collator(undefined,{numeric:true}),NCB=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),gcmp=(a,b)=>typeof a==='number'?a-b:NC.compare(a,b);
 function sortRows(T){const k=T.sk,d=T.asc?1:-1,g=gbOf(T),now=Date.now();if(g)T.rows.forEach(r=>r._g=gk(g,r,now));
-T.rows.sort((a,b)=>(g?d*gcmp(a._g.o,b._g.o):0)||(S.ff?b.dir-a.dir:0)||d*(k==='size'?a.size-b.size:k==='mtime'?a.mtime-b.mtime:k==='type'?NC.compare(ext(a.name),ext(b.name)):NC.compare(a.name,b.name)))}
+T.rows.sort((a,b)=>(g?d*gcmp(a._g.o,b._g.o):0)||(S.ff?b.dir-a.dir:0)||d*(compareRows(a,b,k)))}
 // Rows a..b-1 of the list. cn (rows per group) can be passed in so it is counted once per draw.
 function rowsHtml(T,a=0,b=T.rows.length,cn){const g=gbOf(T),cut=CB&&CB.cut?new Set(CB.p.map(nk)):null,ck=S.chk?'<input type=checkbox class=ck>':'';
 if(!T.rows.length)return`<div class=empty>${T.q?`${ic('search')}<b>No results</b><small>Nothing in this folder or its subfolders matches “${esc(T.q)}”</small>`:T.flt?`${ic('filter')}<b>No matches</b><small>Nothing here matches “${esc(T.flt)}”. Press Enter to search subfolders too</small>`:`${ic('folder')}<b>This folder is empty</b><small>Drop files here, or use New to create something</small>`}</div>`;
 if(g&&!cn){cn={};T.rows.forEach(r=>cn[r._g.l]=(cn[r._g.l]||0)+1)}
 return T.rows.slice(a,b).map((r,k)=>{const n=a+k,p=rp(T,r),c=`row${r.dir?' dir':''}${cut&&cut.has(nk(p))?' cut':''}`;return(g&&(n===0||r._g.l!==T.rows[n-1]._g.l)?`<div class=gh data-g=${n} data-c=${cn[r._g.l]}>${esc(r._g.l)}<small>${cn[r._g.l]}</small></div>`:'')+
-(T.v?`<div class="${c}" data-n=${n} title="${esc(r.sub?join(r.sub,r.name):r.name)}">${ck}<div class=th>${!r.dir&&IMG.test(ext(r.name))?`<img loading=lazy decoding=async src="${url(p)}">`:fic(r)}</div><span class=tx>${esc(dn(r))}</span></div>`:
-`<div class="${c}" data-n=${n}><span class=nm>${ck}${fic(r)}<span class=tx>${esc(dn(r))}</span>${r.sub?`<span class=sbp title="${esc(r.sub)}">${esc(r.sub)}</span>`:''}</span><span class=sz>${r.dir&&!r.dsz?'':fmt(r.size)}</span><span class=ty>${typeName(r)}</span><span class=dt>${whenS(r.mtime)}</span></div>`)}).join('')}
+(T.v?`<div class="${c}" data-n=${n} title="${esc(r.sub?join(r.sub,r.name):r.name)}">${ck}<div class=th>${!r.dir&&IMG.test(ext(r.name))?`<img loading=lazy decoding=async src="${url(p)}">`:fic(r)}</div><span class=tx>${esc(dn(r))}${labelDot(p)}</span></div>`:
+`<div class="${c}" data-n=${n}><span class=nm title="${esc(r.name)}">${ck}${r.dir?`<button tabindex=-1 class=subfolders data-bs="${esc(p)}" title="Subfolders">${ic('chev')}</button>`:''}${fic(r)}<span class=tx>${esc(dn(r))}</span>${labelDot(p)}${r.sub?`<span class=sbp title="${esc(r.sub)}">${esc(r.sub)}</span>`:''}</span>${cells(T,r)}</div>`)}).join('')}
 function draw(i){const P=panes[i],T=cur(i),el=$('#p'+i);el.classList.toggle('act',A===i);el.style.setProperty('--ts',(T.v||96)+'px');
-el.innerHTML=`<div class=tabs>${P.tabs.map((t,k)=>`<div class="tab${k===P.t?' on':''}" data-k=${k} title="${esc(t.p==='::pc'?'This PC':t.p)}">${ic(t.p==='::pc'?'pc':t.q?'search':'folder')}<span class=tl>${esc(t.p==='::pc'?'This PC':base(t.p))}</span><b data-x=${k} title="Close tab (Ctrl+W)">${ic('x')}</b></div>`).join('')}<div class=tab data-new=1 title="New tab (Ctrl+T)">${ic('plus')}</div></div>`+
-`<div class=navrow><div class=navb><button class=ib data-a=back title="Back (Alt+Left). Right-click for history">${ic('back')}</button><button class=ib data-a=fwd title="Forward (Alt+Right). Right-click for history">${ic('fwd')}</button><button class=ib data-a=up title="Up to the parent folder (Alt+Up)">${ic('up')}</button><button class=ib data-a=ref title="Refresh">${ic('refresh')}</button></div><div class=path title="Click to type a path (Ctrl+L)">${crumbs(T.p)}</div></div>`+
-(T.v?'':`<div class=cols>${[['name','Name'],['size','Size'],['type','Type'],['mtime','Date modified']].map(([k,l])=>`<div data-s=${k}>${k==='name'&&S.chk?'<input type=checkbox class=hck title="Select all">':''}${l}${T.sk===k?ic(T.asc?'cup':'dn','sa'):''}<i class=rz data-r=${k}></i></div>`).join('')}</div>`)+
+el.innerHTML=`<div class=tabs>${P.tabs.map((t,k)=>`<div class="tab${k===P.t?' on':''}" data-k=${k} style="--tab-color:${tabColor(t)}" title="${esc(t.p==='::pc'?'This PC':t.p)}">${ic(t.locked?'lock':t.p==='::pc'?'pc':t.q?'search':'folder')}<span class=tl>${esc(t.alias||(t.p==='::pc'?'This PC':base(t.p)))}</span><b ${t.locked||P.tabs.length===1?'hidden':''} data-x=${k} title="Close tab (Ctrl+W)">${ic('x')}</b></div>`).join('')}<div class=tab data-new=1 title="New tab (Ctrl+T)">${ic('plus')}</div></div>`+
+`<div class=navrow><div class=navb><button class=ib data-a=back title="Back (Alt+Left). Right-click for history">${ic('back')}</button><button class=ib data-a=fwd title="Forward (Alt+Right). Right-click for history">${ic('fwd')}</button><button class=ib data-a=up title="Up to the parent folder (Alt+Up)">${ic('up')}</button><button class=ib data-a=ref title="Refresh">${ic('refresh')}</button><button class=ib data-home title="Home folder">${ic('home')}</button></div><div class=path title="Click to type a path (Ctrl+L)">${crumbs(T.p)}</div><button class=ib data-pathmenu title="Folder history and favorites">${ic('dn')}</button><button class=ib data-other title="Show this folder in the other pane">${ic(i?'back':'fwd')}</button></div>`+
+(T.v?'':`<div class=cols>${columnTitles().map(([k,l])=>`<div data-s=${k}>${k==='name'&&S.chk?'<input type=checkbox class=hck title="Select all">':''}${l}${T.sk===k?ic(T.asc?'cup':'dn','sa'):''}<i class=rz data-r=${k}></i></div>`).join('')}</div>`)+
 `<div class="list${T.v?' grid':''}"></div><div class=pst><span class=pinfo></span><span class=vsw><button class=ib data-v=0 title="Details (Ctrl+Shift+6)">${ic('list')}</button><button class=ib data-v=96 title="Thumbnails (Ctrl+Shift+3)">${ic('view')}</button></span></div>`;
-if(T.p==='::pc'){el.querySelector('.cols')?.remove();el.querySelector('.list').outerHTML=`<div class=pc>${pcHtml(T.pc)}</div>`;el.querySelector('.pst').remove()}else{const L=el.querySelector('.list');el._hc=el.querySelector('.hck');el._pi=el.querySelector('.pinfo');el._vs=[...el.querySelectorAll('.vsw .ib')];listStart(i,T,L);L.scrollTop=T.st||0}fitCrumbs(el.querySelector('.path'));upd(i);sessSave();watchSync()}
+if(T.p==='::pc'){el.querySelector('.cols')?.remove();el.querySelector('.list').outerHTML=`<div class=pc>${pcHtml(T.pc)}</div>`;el.querySelector('.pst').remove()}else{const L=el.querySelector('.list');el._hc=el.querySelector('.hck');el._pi=el.querySelector('.pinfo');el._vs=[...el.querySelectorAll('.vsw .ib')];listStart(i,T,L);L.scrollTop=T.st||0}el.querySelector('.tab.on')?.scrollIntoView({block:'nearest',inline:'nearest'});fitCrumbs(el.querySelector('.path'));upd(i);sessSave();watchSync()}
 // ---------- Drawing big folders ----------
 // The first blocks of rows are drawn right away and the rest are added in the background, so a folder of 25,000 items
 // shows at once. el._done counts the rows drawn so far; rowAt() draws further on demand when code needs a row.
@@ -448,13 +448,13 @@ for(const n of P)if(!T.sel.has(n)){P.delete(n);const r=R[n];if(r){r.classList.re
 for(const n of T.sel)if(n<d&&!P.has(n)){P.add(n);const r=R[n];if(r){r.classList.add('sel');const c=r.querySelector('.ck');if(c)c.checked=true}}
 if(el._f!==T.f){R[el._f]?.classList.remove('foc');el._f=-1;if(T.f<d&&R[T.f]){R[T.f].classList.add('foc');el._f=T.f}}}
 function upd(i){const T=cur(i),el=$('#p'+i),nb=el.querySelector('.navb');if(nb){nb.children[0].disabled=!T.back.length;nb.children[1].disabled=!T.fwd.length;nb.children[2].disabled=T.p==='::pc'}
-if(i===A){const q=$('#qs');if(document.activeElement!==q)q.value=T.q||T.flt||'';sideMark();cmdState()}if(T.p==='::pc'){if(i===A)prev();return}paint(i);
+if(i===A){const q=$('#qs');if(document.activeElement!==q||q._tab!==T||q._path!==T.p)q.value=T.q||T.flt||'';q._tab=T;q._path=T.p;queryState(T);sideMark();cmdState();railState()}if(T.p==='::pc'){if(i===A)prev();return}paint(i);
 const hc=el._hc;if(hc){hc.checked=T.rows.length>0&&T.sel.size===T.rows.length;hc.indeterminate=T.sel.size>0&&T.sel.size<T.rows.length}
 const sz=[...T.sel].reduce((s,n)=>s+(T.rows[n].dir&&!T.rows[n].dsz?0:T.rows[n].size),0);
 const cnt=T.q?`<span>${T.rows.length}${T.more?'+':''} result${T.rows.length===1?'':'s'}</span><span class=sx data-clr title="Clear search (Esc)">Clear search ✕</span>`+(T.more?'<span>Showing the first 5000 matches. Add filters to narrow it down</span>':''):
 T.flt?`<span>${T.rows.length} of ${T.all.length} items match “${esc(T.flt)}”</span><span class=sx data-clr title="Clear filter (Esc)">Clear filter ✕</span><span>Press Enter to search subfolders too</span>`:`<span>${T.rows.length} item${T.rows.length===1?'':'s'}</span>`;
 const dv=DRIVES.find(d=>d.total&&T.p.toLowerCase().startsWith(d.p.toLowerCase()));
-const ph=cnt+(T.sel.size?`<span>${T.sel.size} selected  ·  ${fmt(sz)}</span>`:'')+(dv?`<span class=fr>${fmt(dv.free)} free on ${esc(dv.p.replace(/[\\/]$/,''))}</span>`:''),pi=el._pi;if(pi._h!==ph){pi._h=ph;pi.innerHTML=ph}
+const ph=(!T.q&&!T.flt?paneStats(T,dv,sz):cnt+(T.sel.size?`<span>${T.sel.size} selected  ·  ${fmt(sz)}</span>`:'')+(dv?`<span class=fr>${fmt(dv.free)} free on ${esc(dv.p.replace(/[\\/]$/,''))}</span>`:'')),pi=el._pi;if(!pi)return;if(pi._h!==ph){pi._h=ph;pi.innerHTML=ph}
 el._vs.forEach(b=>b.classList.toggle('on',+b.dataset.v>0===T.v>0));
 if(!T.ns)rowAt(i,T.f)?.scrollIntoView({block:'nearest'});T.ns=0;if(i===A&&!MQ?.el)prev()}
 function setA(n){A=n;[0,1].forEach(i=>{$('#p'+i).classList.toggle('act',i===A);upd(i)});sessSave()}
@@ -463,42 +463,42 @@ const selKeep=T=>({s:new Set(sp(T).map(nk)),f:T.rows[T.f]?nk(rp(T,T.rows[T.f])):
 function reselect(T,k){let hit=false,fo=false;T.sel=new Set();T.f=Math.max(0,Math.min(k.fi??0,T.rows.length-1));T.rows.forEach((r,n)=>{const x=nk(rp(T,r));if(k.s.has(x)){T.sel.add(n);hit=true}if(x===k.f){T.f=n;hit=fo=true}});if(!fo&&T.sel.size)T.f=Math.min(...T.sel);T.a=T.f;return hit}
 // The child of `p` on the way down to `old`: after going up, the folder you came from gets selected
 function childOn(p,old){if(!old||old==='::pc'||p==='::pc')return null;const a=nk(p),b=nk(old);if(b.length<=a.length||!b.startsWith(a)||!/[\\/]/.test(b[a.length]))return null;return join(p,old.slice(a.length+1).split(/[\\/]/)[0])}
-function fltApply(T){const f=T.flt&&T.flt.toLowerCase();T.rows=f?T.all.filter(r=>r.name.toLowerCase().includes(f)):T.all.slice();sortRows(T)}
+function fltApply(T){const f=T.flt&&T.flt.toLowerCase();T.rows=f?T.all.filter(r=>filterMatch(r,f)):T.all.slice();sortRows(T)}
 // Per-folder sort, grouping and view, like Explorer's folder views
 let VW={};try{const o=JSON.parse(localStorage.getItem('vo.views')||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))VW=o}catch{}
 const vwStore=()=>{try{localStorage.setItem('vo.views',JSON.stringify(VW))}catch{}};
 function vwLoad(T){if(!S.rem)return;const v=VW[nk(T.p)];T.sk=v?.sk||S.sortk;T.asc=v?!!v.asc:S.asc;T.gb=v?.gb||S.groupby;T.v=v?+v.v||0:0}
 function vwSave(T){if(!S.rem||T.p==='::pc'||T.q)return;const k=nk(T.p);delete VW[k];VW[k]={sk:T.sk,asc:T.asc,gb:T.gb,v:T.v||0};const ks=Object.keys(VW);if(ks.length>500)delete VW[ks[0]];vwStore()}
 // want: {s: paths to select, f: path to focus}. Without it a refresh keeps the current selection.
-async function go(i,p,push=true,want){const T=cur(i);if(!push&&T.q&&p===T.p&&p!=='::pc')return runSearch(i,T.q);const same=p===T.p,keep=same?selKeep(T):null,up=!same&&childOn(p,T.p);T.q=null;
-if(p==='::pc'){const v=await fsx.pcinfo();if(!v.ok){toast(v.e);return false}if(push&&T.p&&T.p!==p){T.back.push(T.p);T.fwd=[]}T.p=p;T.rows=T.all=[];T.sel=new Set();T.f=0;T.flt=null;T.pc=v.v;draw(i);return true}
+async function loadFolder(i,p,push=true,want){const T=cur(i);if(T.locked&&T.p!==p){await newTab(i,p);return false}stopSearch(T);const ticket=T.ticket=(T.ticket||0)+1;if(!push&&T.q&&p===T.p&&p!=='::pc')return runSearch(i,T.q);const same=p===T.p,keep=same?selKeep(T):null,up=!same&&childOn(p,T.p);T.q=null;
+if(p==='::pc'){const v=await fsx.pcinfo();if(T.ticket!==ticket)return false;if(!v.ok){toast(v.e);return false}if(push&&T.p&&T.p!==p){T.back.push(T.p);T.fwd=[]}T.p=p;T.rows=T.all=[];T.sel=new Set();T.f=0;T.flt=null;T.pc=v.v;DRIVES=v.v.drives;sideRender();if(T===cur(i))draw(i);return true}
 // A folder read recently is shown from memory at once, then read again; the list only redraws if something changed
 const hit=!same&&LC.get(nk(p)),enter=()=>{if(push&&T.p&&T.p!==p){T.back.push(T.p);T.fwd=[]}T.p=p;if(!same){T.flt=null;T.st=0;vwLoad(T)}},
-show=(v,k,w,ns)=>{T.all=v.filter(x=>S.hidden||!x.hidden);fltApply(T);T.sel=new Set();T.f=0;if(w&&reselect(T,w)){}else if(k)reselect(T,k);else if(up)reselect(T,{s:new Set([nk(up)]),f:nk(up)});T.ns=ns;draw(i)};
+show=(v,k,w,ns)=>{T.all=v.filter(x=>S.hidden||!x.hidden);T.hiddenCount=v.length-T.all.length;fltApply(T);T.sel=new Set();T.f=0;if(w&&reselect(T,w)){}else if(k)reselect(T,k);else if(up)reselect(T,{s:new Set([nk(up)]),f:nk(up)});T.ns=ns;if(T===cur(i))draw(i)};
 if(hit){enter();show(hit.v,null,want,false)}
-const r=await fsx.list(p);if(!r.ok){toast(r.e);LC.delete(nk(p));if(hit&&cur(i)===T&&T.p===p){T.all=[];fltApply(T);draw(i)}return false}
+const r=await fsx.list(p);if(T.ticket!==ticket)return false;if(!r.ok){toast(r.e);LC.delete(nk(p));if(hit&&cur(i)===T&&T.p===p){T.all=[];T.sel.clear();T.f=0;fltApply(T);draw(i)}return false}
 const s=lcPut(p,r.v);if(!hit){enter();show(r.v,keep,want,same&&!want)}else if(s!==hit.s&&cur(i)===T&&T.p===p)show(r.v,selKeep(T),null,true);return true}
 // Up to 40 recent listings, newest last. The signature hashes names, sizes and dates to tell whether a folder changed.
 const LC=new Map();
 function lcPut(p,v){let h=0;for(const x of v){const s=x.name+'|'+x.size+'|'+x.mtime;for(let k=0;k<s.length;k++)h=Math.imul(h^s.charCodeAt(k),16777619)}const k=nk(p),s=v.length+':'+h;LC.delete(k);LC.set(k,{v,s});if(LC.size>40)LC.delete(LC.keys().next().value);return s}
-async function newTab(i,p,bg){const P=panes[i],t0=P.t;P.tabs.push({p:'',back:[],fwd:[],sel:new Set(),f:0,sk:S.sortk,asc:S.asc,gb:S.groupby,v:0,rows:[],all:[]});P.t=P.tabs.length-1;if(!await go(i,p)&&!cur(i).p)await go(i,'::pc');if(bg){P.t=t0;draw(i);toast('Opened in a new tab',1)}}
+async function newTab(i,p,bg,options={}){const P=panes[i],t0=P.t;P.tabs.push({p:'',back:[],fwd:[],sel:new Set(),f:0,sk:S.sortk,asc:S.asc,gb:S.groupby,v:0,rows:[],all:[]});P.t=P.tabs.length-1;const tab=cur(i);if(!await go(i,p)&&!tab.p&&cur(i)===tab)await go(i,'::pc');Object.assign(tab,tabOptions(options));if(cur(i)===tab&&(tab.alias||tab.locked||tab.color))draw(i);if(bg&&cur(i)===tab){P.t=t0;draw(i);toast('Opened in a new tab',1)}}
 const CLOSED=[];
-function closeTab(i,k){const P=panes[i];if(P.tabs.length<2)return;if(P.tabs[k].p){CLOSED.push({i,p:P.tabs[k].p});if(CLOSED.length>20)CLOSED.shift()}P.tabs.splice(k,1);if(k<P.t||P.t>=P.tabs.length)P.t--;tabShow(i)}
+function closeTab(i,k){const P=panes[i];if(P.tabs.length<2||!P.tabs[k]||P.tabs[k].locked)return;stopSearch(P.tabs[k]);if(P.tabs[k].p){CLOSED.push({i,p:P.tabs[k].p,...tabOptions(P.tabs[k])});if(CLOSED.length>20)CLOSED.shift()}P.tabs.splice(k,1);if(k<P.t||P.t>=P.tabs.length)P.t--;tabShow(i)}
 // Showing a tab again refreshes it, since only the folders on screen are watched for changes
 function tabShow(i){const T=cur(i);return T.q||T.p==='::pc'?draw(i):go(i,T.p,false)}
 function tabStep(i,d){const P=panes[i],n=P.tabs.length;P.t=(P.t+d+n)%n;tabShow(i)}
-function reopenTab(){const c=CLOSED.pop();if(!c)return toast('No closed tabs to reopen');const i=S.dual?c.i:0;setA(i);newTab(i,c.p)}
-function sessSave(){clearTimeout(sessSave.h);sessSave.h=setTimeout(()=>{try{localStorage.setItem('vo.session',JSON.stringify({A,p:panes.map(P=>({t:P.t,tabs:P.tabs.map(t=>t.p)}))}))}catch{}},400)}
+function reopenTab(){const c=CLOSED.pop();if(!c)return toast('No closed tabs to reopen');const i=S.dual?c.i:0;setA(i);newTab(i,c.p,false,c)}
+function sessSave(){if(secondaryWindow)return;clearTimeout(sessSave.h);sessSave.h=setTimeout(()=>{try{localStorage.setItem('vo.session',JSON.stringify({A,p:panes.map(P=>({t:P.t,tabs:P.tabs.map(t=>({p:t.p,...tabOptions(t)}))}))}))}catch{}},400)}
 function watchSync(){clearTimeout(watchSync.h);watchSync.h=setTimeout(()=>fsx.watch(S.live?[...new Set((S.dual?[0,1]:[0]).map(i=>cur(i)?.p).filter(p=>p&&p!=='::pc'))]:[]),300)}
 // Go back or forward k steps (the history menu on the Back and Forward buttons can skip several)
 async function histGo(i,d,k=1){const T=cur(i),from=d<0?T.back:T.fwd,to=d<0?T.fwd:T.back;if(from.length<k)return;const m=from.splice(from.length-k);to.push(T.p,...m.slice(1).reverse());if(!await go(i,m[0],false)){to.splice(to.length-k);from.push(...m)}}
 function histMenu(x,y,d){const T=cur(A),L=d<0?T.back:T.fwd;if(!L.length)return;menu(x,y,L.slice(-15).reverse().map((p,k)=>({l:p==='::pc'?'This PC':p,f:()=>histGo(A,d,k+1)})),1)}
 const nav={back:i=>histGo(i,-1),fwd:i=>histGo(i,1),up:i=>{const T=cur(i),q=parent(T.p);if(T.p!=='::pc')go(i,q===T.p?'::pc':q)}};
 function pick(T,n,m){if(!T.rows.length)return;n=Math.max(0,Math.min(T.rows.length-1,n));if(m==='t'){T.sel.has(n)?T.sel.delete(n):T.sel.add(n);T.a=n}else if(m==='r'){const a=T.a??0;T.sel=new Set();for(let x=Math.min(a,n);x<=Math.max(a,n);x++)T.sel.add(x)}else{T.sel=new Set([n]);T.a=n}T.f=n}
-function open(i,n){const T=cur(i),r=T.rows[n];if(!r)return;const p=rp(T,r);r.dir?go(i,p):fsx.open(p)}
+function open(i,n){const T=cur(i),r=T.rows[n];if(!r)return;const p=rp(T,r);r.dir?go(i,p):launchFile(p)}
 const sp=T=>[...T.sel].sort((a,b)=>a-b).map(n=>rp(T,T.rows[n]));
 // Refresh both panes. `want` lists paths to select afterwards, such as items that were just pasted.
-const reload=want=>{const w=Array.isArray(want)&&want.length?{s:new Set(want.map(nk)),f:nk(want[0])}:null;[0,1].forEach(i=>go(i,cur(i).p,false,w));treeRefresh();fsx.pcinfo().then(v=>{if(v.ok)DRIVES=v.v.drives})};
+const reload=want=>{const w=Array.isArray(want)&&want.length?{s:new Set(want.map(nk)),f:nk(want[0])}:null;[0,1].forEach(i=>cur(i)&&go(i,cur(i).p,false,w));treeRefresh();fsx.pcinfo().then(v=>{if(v.ok)DRIVES=v.v.drives})};
 async function xfer(op,lbl){if(!S.dual)return toast('Turn on dual-pane layout in Settings to use the other pane');const T=cur(A),s=sp(T),d=cur(1-A).p;if(!s.length)return;if(d==='::pc')return toast('Open a folder in the other pane first');if(!await ask(`${lbl} ${s.length} item${s.length>1?'s':''} to ${d}?`))return;transfer(op,s,d)}
 // ---------- Search ----------
 // Query words: kind:picture  size:>10MB  ext:png,jpg  modified:today  plus plain words that must appear in the name.
@@ -518,10 +518,10 @@ else if(m=/^(\d+)d$/.exec(v))lo(new Date(Y,M,N-m[1]).getTime());
 else if(m=/^(.*)\.\.(.*)$/.exec(v)){const a=m[1]?pDay(m[1]):-Infinity,b=m[2]?pDay(m[2]):null;if(a==null||(m[2]&&b==null))return false;lo(a);if(m[2])hi(nextDay(b))}
 else if(m=/^(>=|<=|>|<)(.+)$/.exec(v)){const d=pDay(m[2]);if(d==null)return false;m[1]==='>='?lo(d):m[1]==='>'?lo(nextDay(d)):m[1]==='<'?hi(d):hi(nextDay(d))}
 else{const d=pDay(v);if(d==null)return false;lo(d);hi(nextDay(d))}return true}
-function parseQ(s){const f={terms:[],kinds:new Set(),exts:null,min:0,max:Infinity,after:-Infinity,before:Infinity};
-for(const raw of s.match(/(?:\w+:)?"[^"]*"|\S+/g)||[]){const m=/^(kind|type|size|ext|modified|date):(.*)$/i.exec(raw);if(!m){const t=raw.replace(/"/g,'');t&&f.terms.push(t);continue}
+function parseQ(s){const f={terms:[],exclude:[],kinds:new Set(),exts:null,min:0,max:Infinity,after:-Infinity,before:Infinity};
+for(const raw of s.match(/(?:\w+:)?"[^"]*"|\S+/g)||[]){const m=/^(kind|type|size|ext|modified|datemodified|date|name):(.*)$/i.exec(raw);if(!m){const t=raw.replace(/"/g,'');if(t.startsWith('-')&&t.length>1)f.exclude.push(t.slice(1).toLowerCase());else if(t)f.terms.push(t);continue}
 const key=m[1].toLowerCase(),v=m[2].replace(/"/g,'').trim();if(!v)return{err:`Add a value after ${key}:`};
-if(key==='kind'||key==='type'){for(const w of v.split(/[,|]/)){const k=KA[w.trim().toLowerCase()];if(!k)return{err:`Unknown kind "${w.trim()}". Try picture, video, audio, document, code, archive, program, folder or file`};f.kinds.add(k)}}
+if(key==='name')f.terms.push(v);else if(key==='kind'||key==='type'){for(const w of v.split(/[,|]/)){const k=KA[w.trim().toLowerCase()];if(!k)return{err:`Unknown kind "${w.trim()}". Try picture, video, audio, document, code, archive, program, folder or file`};f.kinds.add(k)}}
 else if(key==='size'){if(!fSize(v,f))return{err:`Couldn't read size:${v}. Try size:>10MB, size:<500KB or size:1MB..10MB`}}
 else if(key==='ext'){const l=v.split(/[,|]/).map(x=>x.trim().replace(/^\./,'').toLowerCase()).filter(Boolean);f.exts=[...new Set([...(f.exts||[]),...l])]}
 else if(!fDate(v,f))return{err:`Couldn't read ${key}:${v}. Try modified:today, modified:30d, modified:>2024-01-01 or modified:2024-01-01..2024-06-30`}}
@@ -530,17 +530,17 @@ if(f.kinds.size){const ks=[...f.kinds].filter(k=>k!=='folder');dirs=f.kinds.has(
 if(f.exts){dirs=false;exts=exts?exts.filter(x=>f.exts.includes(x)):f.exts}
 if(f.min>0||f.max<Infinity)dirs=false;
 const fin=x=>isFinite(x)?x:null;
-return{terms:f.terms,exts,dirs,files,minSize:f.min>0?f.min:null,maxSize:fin(f.max),after:fin(f.after),before:fin(f.before),hidden:S.hidden}}
+return{terms:f.terms,exclude:f.exclude,exts,dirs,files,minSize:f.min>0?f.min:null,maxSize:fin(f.max),after:fin(f.after),before:fin(f.before),hidden:S.hidden}}
 async function runSearch(i,text){const T=cur(i),was=T.q;text=(text||'').trim();
 if(!text){if(was){T.q=null;await go(i,T.p,false)}return}
 if(T.p==='::pc')return toast('Open a folder first, then search inside it');
 const q=parseQ(text);if(q.err)return toast(q.err);
-const at=T.p;toast('Searching\u2026',1);T.sid??=++SID;const r=await fsx.search(at,q,T.sid);
+clearTimeout(fltH);const at=T.p,searchId=beginSearch(T);toast('Searching\u2026',1);const r=await fsx.search(at,q,T.sid);if(T.pending!==searchId)return;T.pending=null;if(i===A)queryState(T);
 if(!r.ok){if(r.e==='cancelled')return;return toast(r.e)}
 if(T.p!==at)return;
 if($('#toast').textContent==='Searching\u2026')$('#toast').style.display='none';
 T.q=text;T.flt=null;T.rows=r.v.rows;T.more=r.v.more;sortRows(T);T.sel=new Set();T.f=0;if(cur(i)===T)draw(i)}
-function clearSearch(i){const T=cur(i),had=T.q;if(!had&&!T.flt)return;T.q=null;T.flt=null;if(i===A)$('#qs').value='';if(had)go(i,T.p,false);else{fltApply(T);T.sel=new Set();T.f=0;draw(i)}}
+function clearSearch(i){const T=cur(i);clearTimeout(fltH);stopSearch(T);queryState(T);const had=T.q;if(!had&&!T.flt)return;T.q=null;T.flt=null;if(i===A)$('#qs').value='';if(had)go(i,T.p,false);else{fltApply(T);T.sel=new Set();T.f=0;draw(i)}}
 let CB=null,SID=0;
 // ---------- Undo ----------
 // Each entry has a label and u()/r() functions that undo and redo it. They throw when something fails.
@@ -554,7 +554,7 @@ u:async()=>{okv(op==='copy'?await fsx.trash(done.map(x=>x[1])):await fsx.place(d
 r:async()=>{if(replaced.length)okv(await fsx.trash(replaced));okv(await fsx.place(done,op==='copy'))}}}
 const sameDrive=(a,b)=>a.slice(0,2).toLowerCase()===b.slice(0,2).toLowerCase();
 // Copy, move or make shortcuts of items in folder d, asking what to do about names that are already taken
-async function transfer(op,items,d){if(!items.length||!d||d==='::pc')return false;
+async function executeTransfer(op,items,d){if(!items.length||!d||d==='::pc')return false;
 if(op==='link'){for(const s of items){const r=await fsx.link(s,d);if(!r.ok){toast(r.e);break}}reload();return true}
 if(op==='move'&&items.every(s=>nk(parent(s))===nk(d)))return false;
 let mode='';const cf=await fsx.conflicts(items,d),w=base(d)||d;
@@ -563,7 +563,7 @@ const id=jobStart(op,items.length,w),r=await fsx[op](items,d,mode,id);jobEnd(id)
 // Items finished before a cancel or an error are kept, and can be undone like a finished copy
 const{done,error,cancelled}=r.v,n=done.length,was=`${n} item${n===1?' was':'s were'} ${op==='copy'?'copied':'moved'} before that`;if(n)pushUndo(xferUndo(op,r.v));
 if(error)toast(n?`${error}. ${was}; Ctrl+Z undoes them`:error);else if(cancelled)toast(n?`Cancelled. ${was}; Ctrl+Z undoes them`:'Cancelled',1);else if(n)toast(`${op==='copy'?'Copied':'Moved'} ${n} item${n>1?'s':''} to ${w}`,1);
-reload(done.map(x=>x[1]));return!error&&!cancelled}
+reload(done.map(x=>x[1]));return!error&&!cancelled&&n===items.length}
 // ---------- Rename ----------
 const BADN=/[\\/:*?"<>|]/,BADM='A file name can’t contain any of these characters:  \\ / : * ? " < > |';
 function uniq(T,n){const h=new Set((T.all||[]).map(r=>r.name.toLowerCase())),m=/^(.*?)(\.[^.]*)?$/.exec(n);let x=n,k=2;while(h.has(x.toLowerCase()))x=`${m[1]} (${k++})${m[2]||''}`;return x}
@@ -601,19 +601,19 @@ d.querySelector('.rp').innerHTML=rows.slice(0,500).map((r,k)=>`<div class="${bad
 d.querySelector('.rer').textContent=err||(n?`${n} of ${rows.length} names will change`:'');v('bok').disabled=!ok};
 const apply=async()=>{calc();if(!ok)return;d.close();toast('Renaming…',1);const done=await renMany(src.map((p,k)=>[p,join(parent(p),out[k])]));if(done.length){pushUndo(renUndo(done));toast(`Renamed ${done.length} item${done.length>1?'s':''}`,1)}reload(done.map(x=>x[1]))};
 d.oninput=calc;d.onchange=calc;v('bok').onclick=apply;v('bno').onclick=()=>d.close();d.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();apply()}};calc();d.showModal();v('bf').focus()}
-function cutShow(){[0,1].forEach(i=>{if(cur(i).p!=='::pc'){cur(i).ns=1;draw(i)}})}
+function cutShow(){[0,1].forEach(i=>{const t=cur(i);if(t?.p&&t.p!=='::pc'){t.ns=1;draw(i)}})}
 function hidToggle(){S.hidden=!S.hidden;sChanged('hidden');toast(S.hidden?'Showing hidden items':'Hiding hidden items',1)}
 function viewSet(i,v){const T=cur(i);if(T.p==='::pc')return;T.v=v;vwSave(T);draw(i)}
 const ops={
 pc:()=>go(A,'::pc'),graph:()=>gOpen(),settings:()=>sOpen(),
-clipcopy(){const s=sp(cur(A));if(s.length){CB={p:s,cut:false};toast(`${s.length} copied`,1);cutShow()}},
-clipcut(){const s=sp(cur(A));if(s.length){CB={p:s,cut:true};toast(`${s.length} cut`,1);cutShow()}},
-async paste(){if(!CB)return;const c=CB;if(await transfer(c.cut?'move':'copy',c.p,cur(A).p)&&c.cut&&CB===c)CB=null},
+clipcopy:()=>writeFiles(false),
+clipcut:()=>writeFiles(true),
+paste:()=>pasteFiles(),
 async delperm(){const s=sp(cur(A));if(!s.length)return;if(!S.confirmPerm||await ask(`Permanently delete ${s.length} item${s.length>1?'s':''}? This cannot be undone.`,null,true)){const r=await fsx.rm(s);r.ok||toast(r.e);reload()}},
 async dupl(){const out=[];for(const x of sp(cur(A))){const r=await fsx.dup(x);if(!r.ok){toast(r.e);break}out.push([x,r.v])}if(out.length)pushUndo({...xferUndo('copy',{done:out,replaced:[]}),l:many(out.length,'duplicate')});reload(out.map(x=>x[1]))},
-cpath(){fsx.clip(sp(cur(A)).join('\n'));toast('Path copied',1)},
-cpathq(){const T=cur(A),s=T.sel.size?sp(T):[T.p];fsx.clip(s.map(p=>`"${p}"`).join('\n'));toast(s.length>1?`${s.length} paths copied`:'Path copied',1)},
-cname(){fsx.clip(sp(cur(A)).map(base).join('\n'));toast('Name copied',1)},
+cpath(){copyText(sp(cur(A)).join('\n'));toast('Path copied',1)},
+cpathq(){const T=cur(A),s=T.sel.size?sp(T):[T.p];copyText(s.map(p=>`"${p}"`).join('\n'));toast(s.length>1?`${s.length} paths copied`:'Path copied',1)},
+cname(){copyText(sp(cur(A)).map(base).join('\n'));toast('Name copied',1)},
 show(){fsx.show(sp(cur(A))[0]||cur(A).p)},
 term(){fsx.term(cur(A).p)},
 async mkfile(def){const T=cur(A);if(T.p==='::pc')return;T.flt=null;const p=join(T.p,uniq(T,def)),r=await fsx.newfile(p);if(!r.ok)return toast(r.e);pushUndo({l:'new file',u:async()=>okv(await fsx.trash([p])),r:async()=>okv(await fsx.newfile(p))});if(await go(A,T.p,true,{s:new Set([nk(p)]),f:nk(p)}))inlineRen(A)},
@@ -642,20 +642,20 @@ ren(){const T=cur(A);if(T.sel.size>1)return batchRen(A);if(T.sel.size===1)T.f=[.
 // Opus-style folder sizes: fills the Size column for the folders in view until the next refresh
 async dsz(){const T=cur(A),ds=T.rows.filter(r=>r.dir&&!r.dsz);let k=0;for(const r of ds){toast(`Calculating folder sizes\u2026 ${++k} of ${ds.length}`,1);const x=await fsx.props(rp(T,r));if(x.ok){r.size=x.v.size;r.dsz=1}if(![0,1].some(i=>cur(i)===T))return}$('#toast').style.display='none';const kp=selKeep(T);sortRows(T);reselect(T,kp);[0,1].forEach(i=>{if(cur(i)===T){T.ns=1;draw(i)}})},
 flat(){runSearch(A,'kind:file')},
-swap(){if(!S.dual)return;panes.reverse();draw(0);draw(1)},
+swap(){if(!S.dual)return;unlinkPanes();panes.reverse();draw(0);draw(1)},
 mirror(){if(S.dual)go(1-A,cur(A).p)}};
 function md(s){const c=[];s=esc(s).replace(/```[\s\S]*?```/g,m=>{c.push(m.slice(3,-3).replace(/^\w*\n/,''));return`\u0000${c.length-1}\u0000`});
 return s.replace(/^(#{1,4}) (.*)$/gm,(_,h,t)=>`<h${h.length}>${t}</h${h.length}>`).replace(/^---$/gm,'<hr>').replace(/^[-*] (.*)$/gm,'<li>$1</li>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\[\[(.+?)\]\]/g,'<span class=wl>$1</span>').replace(/(^|\s)#([\w-]+)/g,'$1<span class=tag>#$2</span>').replace(/(<\/h\d>|<hr>|<\/li>)\n/g,'$1').replace(/\n/g,'<br>').replace(/\u0000(\d+)\u0000/g,(_,n)=>`<pre>${c[n]}</pre>`)}
 async function prev(){const el=$('#pv');if(!showPrev)return;const T=cur(A),r=T.rows[T.f],n=T.sel.size;
 if(n>1){const sz=[...T.sel].reduce((s,k)=>s+(T.rows[k].dir&&!T.rows[k].dsz?0:T.rows[k].size),0);el.innerHTML=`<div class=pve>${ic('copy')}<b>${n} items selected</b><small>${fmt(sz)}</small></div>`;return}
 if(!r||n!==1){el.innerHTML=`<div class=pve>${ic('prev')}<b>No file selected</b><small>Select a file to see a preview and its details</small></div>`;return}
-const p=rp(T,r),e=ext(r.name);let h=`<div class=pvw><div class=pvh>${!r.dir&&IMG.test(e)?`<img src="${url(p)}">`:fic(r)}</div><h1 class=pvt>${esc(r.name)}</h1><div class=pvk>${typeName(r)}</div><dl class=pvm>`;
+const p=rp(T,r),e=ext(r.name);let h=`<div class=pvw><div class=pvh>${!S.details&&!r.dir&&IMG.test(e)?`<img src="${url(p)}">`:fic(r)}</div><h1 class=pvt>${esc(r.name)}${labelDot(p)}</h1><div class=pvk>${esc(typeName(r))}</div><dl class=pvm>`;
 if(r.dir){const l=await fsx.list(p);if(l.ok){lcPut(p,l.v);const v=l.v.filter(x=>S.hidden||!x.hidden),d=v.filter(x=>x.dir).length;h+=`<dt>Contains</dt><dd>${v.length-d} file${v.length-d===1?'':'s'}, ${d} folder${d===1?'':'s'}</dd>`}}
-if(!r.dir||r.dsz)h+=`<dt>Size</dt><dd>${fmt(r.size)}</dd>`;h+=`<dt>Modified</dt><dd>${when(r.mtime)}</dd><dt>Location</dt><dd>${esc(parent(p))}</dd></dl>`;
-if(!r.dir){if(VID.test(e))h+=`<video src="${url(p)}" controls></video>`;else if(AUD.test(e))h+=`<audio src="${url(p)}" controls></audio>`;else if(e==='pdf')h+=`<iframe class=pdf src="${url(p)}"></iframe>`;else if(r.size<5e6&&TXT.test(e)){const t=await fsx.read(p);if(t.ok)h+=e==='md'?`<div class=md>${md(t.v)}</div>`:`<pre>${esc(t.v)}</pre>`}}
-if(cur(A).rows[cur(A).f]===r)el.innerHTML=h+'</div>'}
+if(!r.dir||r.dsz)h+=`<dt>Size</dt><dd>${fmt(r.size)}</dd>`;h+=`${S.details?`<dt>Created</dt><dd>${when(r.ctime)}</dd><dt>Attributes</dt><dd>${attrText(r)||"Normal"}</dd>`:""}<dt>Modified</dt><dd>${when(r.mtime)}</dd><dt>Location</dt><dd>${esc(parent(p))}</dd></dl>`;
+if(!S.details&&!r.dir){if(VID.test(e))h+=`<video src="${url(p)}" controls></video>`;else if(AUD.test(e))h+=`<audio src="${url(p)}" controls></audio>`;else if(e==='pdf')h+=`<iframe class=pdf src="${url(p)}"></iframe>`;else if(r.size<5e6&&TXT.test(e)){const t=await fsx.read(p);if(t.ok)h+=e==='md'?`<div class=md>${md(t.v)}</div>`:`<pre>${esc(t.v)}</pre>`}}
+if(cur(A)===T&&T.rows[T.f]===r&&T.sel.size===1&&showPrev)el.innerHTML=h+'</div>'}
 $('#panes').addEventListener('mousedown',e=>{if(!e.target.closest('.pane'))return;const i=+e.target.closest('.pane').id[1];if(i!==A)setA(i)});
-$('#panes').addEventListener('click',e=>{if(!e.target.closest('.pane'))return;const i=+e.target.closest('.pane').id[1],P=panes[i],T=cur(i),g=e.target.closest('[data-go]'),x=e.target.closest('[data-x]'),k=e.target.closest('[data-k]'),r=e.target.closest('.row'),s=e.target.closest('[data-s]');
+$('#panes').addEventListener('click',e=>{if(!e.target.closest('.pane'))return;if(paneClick(e))return;const i=+e.target.closest('.pane').id[1],P=panes[i],T=cur(i),g=e.target.closest('[data-go]'),x=e.target.closest('[data-x]'),k=e.target.closest('[data-k]'),r=e.target.closest('.row'),s=e.target.closest('[data-s]');
 const gh=e.target.closest('.gh');if(e.target.closest('.rz')||RZ0||DG0)return;if(e.target.closest('[data-clr]')){clearSearch(i);return}
 const vb=e.target.closest('[data-v]');if(vb){viewSet(i,+vb.dataset.v&&(T.v||96));return}
 const bs=e.target.closest('[data-bs]');if(bs){crumbMenu(i,bs);return}
@@ -667,7 +667,7 @@ if(gh){const a=+gh.dataset.g,c=+gh.dataset.c;T.sel=new Set(Array.from({length:c}
 if(x)closeTab(i,+x.dataset.x);else if(e.target.closest('[data-new]'))newTab(i,T.p);else if(k){P.t=+k.dataset.k;tabShow(i)}else if(g)go(i,g.dataset.go);
 else if(s){const c=s.dataset.s,kp=selKeep(T);T.asc=T.sk===c?!T.asc:true;T.sk=c;sortRows(T);reselect(T,kp);vwSave(T);T.ns=1;draw(i)}
 else if(r){pick(T,+r.dataset.n,e.ctrlKey?'t':e.shiftKey?'r':'o');upd(i);if(S.single&&!e.ctrlKey&&!e.shiftKey&&e.target.closest('.tx,.nm svg,.th'))open(i,+r.dataset.n)}});
-$('#panes').addEventListener('dblclick',e=>{const pn=e.target.closest('.pane');if(!pn)return;const i=+pn.id[1],z=e.target.closest('.rz');if(z){colFit(z.dataset.r,i);return}if(e.target.classList.contains('tabs')){newTab(i,cur(i).p);return}if(e.target.classList.contains('list')){if(S.dblUp)nav.up(i);return}const r=e.target.closest('.row');if(r&&!e.target.matches('.ck')&&!(S.single&&e.target.closest('.tx,.nm svg,.th')))open(i,+r.dataset.n)});
+$('#panes').addEventListener('dblclick',e=>{const pn=e.target.closest('.pane');if(!pn)return;const i=+pn.id[1],z=e.target.closest('.rz');if(z){colFit(z.dataset.r,i);return}if(e.target.classList.contains('tabs')){newTab(i,cur(i).p);return}if(e.target.classList.contains('list')){if(S.dblUp)nav.up(i);return}if(e.target.closest('.subfolders'))return;const r=e.target.closest('.row');if(r&&!e.target.matches('.ck')&&!(S.single&&e.target.closest('.tx,.nm svg,.th')))open(i,+r.dataset.n)});
 // ---------- Address bar ----------
 // Typed paths can be relative to the current folder, use %VARIABLES%, name a file to open it, or say "cmd" for a terminal here
 function addrEdit(i){const T=cur(i),el=$('#p'+i).querySelector('.path');if(!el||el.querySelector('.adr'))return;if(i!==A)setA(i);
@@ -678,7 +678,7 @@ async function addrGo(i,v){v=v.replace(/^"(.*)"$/,'$1');const T=cur(i);if(!v)ret
 if(/^cmd$/i.test(v)&&T.p!=='::pc'){fsx.term(T.p);return false}
 if(v.includes('%')){const r=await fsx.envx(v);if(r.ok)v=r.v}
 if(/^[A-Za-z]:$/.test(v))v+='\\';else if(!/^([A-Za-z]:[\\/]|[\\/])/.test(v)){if(T.p==='::pc'){toast(`Can\u2019t find \u201c${v}\u201d`);return false}v=join(T.p,v)}
-if((await fsx.list(v)).ok)return go(i,v);if(!(await fsx.open(v)).ok)toast(`Can\u2019t find \u201c${v}\u201d. Check the spelling and try again.`);return false}
+if((await fsx.list(v)).ok)return go(i,v);if(!(await launchFile(v)).ok)toast(`Can\u2019t find \u201c${v}\u201d. Check the spelling and try again.`);return false}
 async function addrHint(i,inp){const m=/^(.*[\\/])[^\\/]*$/.exec(inp.value);if(!m||inp._d===m[1])return;inp._d=m[1];const r=await fsx.list(m[1]),dl=$('#adl'+i);if(!r.ok||!dl)return;
 dl.innerHTML=r.v.filter(x=>x.dir&&(S.hidden||!x.hidden)).sort((a,b)=>NC.compare(a.name,b.name)).slice(0,300).map(x=>`<option value="${esc(m[1]+x.name)}">`).join('')}
 async function crumbMenu(i,el){const p=el.dataset.bs,b=el.getBoundingClientRect(),T=cur(i);let items;
@@ -691,8 +691,8 @@ menu(b.left,b.bottom+2,items,1)}
 let DG=null,DG0=false,MQ=null,DH=null;const OPL={copy:'Copy',move:'Move',link:'Create shortcut for'};
 function dropHi(h){if(DH===h)return;DH?.classList.remove('drop');DH=h||null;DH?.classList.add('drop')}
 // The drop target under the pointer: a folder row, a pane's folder, a tab, a sidebar folder or a path crumb
-function dropAt(x,y,items){const el=document.elementFromPoint(x,y);if(!el)return null;let d,h;const si=el.closest('#side .si'),cr=el.closest('.path [data-go]'),tb=el.closest('.tab[data-k]'),pn=el.closest('.pane');
-if(si){d=si.dataset.p;h=si}else if(cr){d=cr.dataset.go;h=cr}else if(pn){const i=+pn.id[1],T=cur(i);if(tb){d=panes[i].tabs[+tb.dataset.k].p;h=tb}else{const row=el.closest('.row'),r=row&&T.rows[+row.dataset.n];if(r&&r.dir){d=rp(T,r);h=row}else if(el.closest('.list')&&!T.q){d=T.p;h=el.closest('.list')}}}
+function dropAt(x,y,items){const el=document.elementFromPoint(x,y);if(!el)return null;let d,h;const si=el.closest('#side .si'),cr=el.closest('.path [data-go],.pcc[data-go]'),tb=el.closest('.tab[data-k]'),pn=el.closest('.pane');
+if(el.closest('#favbar')&&items.length)return{h:$('#favbar'),pin:true,d:'::pin'};if(si){d=si.dataset.p;h=si}else if(cr){d=cr.dataset.go;h=cr}else if(pn){const i=+pn.id[1],T=cur(i);if(tb){d=panes[i].tabs[+tb.dataset.k].p;h=tb}else{const row=el.closest('.row'),r=row&&T.rows[+row.dataset.n];if(r&&r.dir){d=rp(T,r);h=row}else if(el.closest('.list')&&!T.q){d=T.p;h=el.closest('.list')}}}
 if(!d||d==='::pc'||items.some(s=>{const a=nk(s),b=nk(d);return b===a||b.startsWith(a+'\\')||b.startsWith(a+'/')}))return null;return{d,h,tb}}
 const dropOp=(e,items,d)=>e.altKey?'link':e.ctrlKey?'copy':e.shiftKey?'move':sameDrive(items[0],d)?'move':'copy';
 // Leaving the window turns the drag into a real Windows drag, so the files can be dropped into Explorer, a browser, email and other apps.
@@ -703,7 +703,7 @@ async function dragOut(){const items=DG.items;dragEnd();const ch=new window.__TA
 try{await invoke('plugin:drag|start_drag',{item:items,image:dragImg(items),options:{mode:'copy'},onEvent:ch})}catch(x){toast(String(x))}}
 document.documentElement.addEventListener('mouseleave',()=>{if(DG?.on)dragOut()});
 function dragEnd(){if(!DG)return;clearTimeout(DG.th);if(DG.on){$('#dg').style.display='none';dropHi(null);DG0=true;setTimeout(()=>DG0=false)}DG=null}
-$('#panes').addEventListener('mousedown',e=>{if(e.button||e.target.closest('.rz,input'))return;const pn=e.target.closest('.pane'),L=e.target.closest('.list');if(!pn||!L)return;const i=+pn.id[1],row=e.target.closest('.row');
+$('#panes').addEventListener('mousedown',e=>{if(e.button||e.target.closest('.rz,input,.subfolders'))return;const pn=e.target.closest('.pane'),L=e.target.closest('.list');if(!pn||!L)return;const i=+pn.id[1],row=e.target.closest('.row');
 if(row&&e.target.closest('.nm,.grid .row')){DG={i,n:+row.dataset.n,x:e.clientX,y:e.clientY};return}
 const b=L.getBoundingClientRect();if(e.clientX>=b.left+L.clientWidth||e.clientY>=b.top+L.clientHeight)return;
 MQ={i,L,x:e.clientX-b.left+L.scrollLeft,y:e.clientY-b.top+L.scrollTop,base:e.ctrlKey?new Set(cur(i).sel):new Set()}});
@@ -711,7 +711,7 @@ addEventListener('mousemove',e=>{
 if(DG){if(!DG.on){if(Math.hypot(e.clientX-DG.x,e.clientY-DG.y)<6)return;const T=cur(DG.i);if(!T.sel.has(DG.n)){pick(T,DG.n);upd(DG.i)}DG.items=sp(T);if(!DG.items.length){DG=null;return}DG.on=true}
 if(e.clientX<=0||e.clientY<=0||e.clientX>=innerWidth-1||e.clientY>=innerHeight-1)return void dragOut();
 let t=dropAt(e.clientX,e.clientY,DG.items);const op=t&&dropOp(e,DG.items,t.d);if(t&&op==='move'&&DG.items.every(s=>nk(parent(s))===nk(t.d)))t=null;
-const n=DG.items.length,g=$('#dg');g.textContent=t?`${OPL[op]} ${n>1?n+' items':'\u201c'+base(DG.items[0])+'\u201d'} to ${base(t.d)||t.d}`:`${n} item${n>1?'s':''} — drag out of the window to drop in another app`;g.style.display='block';g.style.left=e.clientX+14+'px';g.style.top=e.clientY+16+'px';dropHi(t?.h);
+const n=DG.items.length,g=$('#dg');g.textContent=t?.pin?'Pin folders to Favorites':t?`${OPL[op]} ${n>1?n+' items':'\u201c'+base(DG.items[0])+'\u201d'} to ${base(t.d)||t.d}`:`${n} item${n>1?'s':''} — drag out of the window to drop in another app`;g.style.display='block';g.style.left=e.clientX+14+'px';g.style.top=e.clientY+16+'px';dropHi(t?.h);
 // Holding a drag over a tab for a moment opens that tab
 const tb=t?.tb,tk=tb?tb.closest('.pane').id+tb.dataset.k:'';if(tk!==DG.tk){clearTimeout(DG.th);DG.tk=tk;if(tb&&!tb.classList.contains('on'))DG.th=setTimeout(()=>{const i=+tb.closest('.pane').id[1];panes[i].t=+tb.dataset.k;tabShow(i)},700)}return}
 if(MQ){const L=MQ.L;if(!L.isConnected){MQ=null;return}const b=L.getBoundingClientRect();if(e.clientY>b.bottom-16)L.scrollTop+=16;else if(e.clientY<b.top+16)L.scrollTop-=16;
@@ -721,7 +721,7 @@ const l=Math.min(x,MQ.x),t=Math.min(y,MQ.y),w=Math.abs(x-MQ.x),h=Math.abs(y-MQ.y
 const T=cur(MQ.i),sel=new Set(MQ.base);let f=-1;for(const b of T.v?[L]:L.children){const bx=b===L?0:b.offsetLeft,by=b===L?0:b.offsetTop;if(b!==L&&(by>t+h||by+b.offsetHeight<t))continue;
 for(const r of b.getElementsByClassName('row')){const x=bx+r.offsetLeft,y=by+r.offsetTop;if(x<l+w&&x+r.offsetWidth>l&&y<t+h&&y+r.offsetHeight>t){const n=+r.dataset.n;MQ.base.has(n)?sel.delete(n):sel.add(n);if(f<0||n<f)f=n}}}T.sel=sel;if(f>=0)T.f=T.a=f;T.ns=1;upd(MQ.i)}});
 addEventListener('mouseup',e=>{if(MQ){const m=MQ;MQ=null;if(m.el){m.el.remove();DG0=true;setTimeout(()=>DG0=false);if(m.i===A)prev()}}
-if(DG){const d=DG,t=d.on&&dropAt(e.clientX,e.clientY,d.items);dragEnd();if(t)transfer(dropOp(e,d.items,t.d),d.items,t.d)}
+if(DG){const d=DG,t=d.on&&dropAt(e.clientX,e.clientY,d.items);dragEnd();if(t?.pin)pinFolders(d.items);else if(t)transfer(dropOp(e,d.items,t.d),d.items,t.d)}
 if(e.button===3||e.button===4){e.preventDefault();const pn=e.target.closest('.pane'),i=pn?+pn.id[1]:A;if(i!==A)setA(i);(e.button===3?nav.back:nav.fwd)(i)}});
 // Middle-click opens a folder in a new tab in the background, or closes a tab
 addEventListener('mousedown',e=>{if(e.button===1&&e.target.closest('.row,.tab,.si,.path [data-go],.pcc'))e.preventDefault()});
@@ -733,11 +733,11 @@ addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const pn=e.
 const EV=window.__TAURI__.event,dpos=p=>[p.x/devicePixelRatio,p.y/devicePixelRatio];
 EV?.listen('tauri://drag-over',e=>{const t=e.payload?.position&&dropAt(...dpos(e.payload.position),[]);dropHi(t?.h)});
 EV?.listen('tauri://drag-leave',()=>dropHi(null));
-EV?.listen('tauri://drag-drop',e=>{dropHi(null);const ps=e.payload?.paths||[];if(!ps.length||!e.payload.position)return;const t=dropAt(...dpos(e.payload.position),ps);if(t)transfer(sameDrive(ps[0],t.d)?'move':'copy',ps,t.d)});
+EV?.listen('tauri://drag-drop',e=>{dropHi(null);const ps=e.payload?.paths||[];if(!ps.length||!e.payload.position)return;const t=dropAt(...dpos(e.payload.position),ps);if(t?.pin)pinFolders(ps);else if(t)transfer(sameDrive(ps[0],t.d)?'move':'copy',ps,t.d)});
 // ---------- Live refresh ----------
 // The backend watches the folders on screen and sends the ones that changed. A refresh waits while you are renaming, dragging or in a dialog.
 const LR=[];
-function liveRefresh(i){clearTimeout(LR[i]);LR[i]=setTimeout(()=>{if(document.querySelector('.ren,.adr')||DG?.on||MQ?.el||$('#dlg').open||$('#rnd').open)return liveRefresh(i);const T=cur(i);if(T.p!=='::pc'&&!T.q)go(i,T.p,false)},200)}
+function liveRefresh(i){clearTimeout(LR[i]);LR[i]=setTimeout(()=>{if(document.querySelector('.ren,.adr')||DG?.on||MQ?.el||$('#tool').open||$('#dlg').open||$('#rnd').open)return liveRefresh(i);const T=cur(i);if(T.p!=='::pc'&&!T.q)go(i,T.p,false)},200)}
 // ---------- Progress for copies and moves ----------
 // A card shows up when a copy or move takes more than a moment: amount done, speed, time left, the current file and Cancel
 const JOBS=new Map();let JID=0;
@@ -752,16 +752,16 @@ q('.bar i').style.width=f*100+'%';q('.js').textContent=`${fmt(p.bytes)} of ${fmt
 function jobEnd(id){const j=JOBS.get(id);if(!j)return;clearTimeout(j.h);j.el?.remove();JOBS.delete(id)}
 EV?.listen('job-progress',e=>{const j=JOBS.get(e.payload?.job);if(j){j.p=e.payload;jobUpd(j)}});
 EV?.listen('fs-change',e=>{if(!S.live)return;const ch=new Set((e.payload||[]).map(nk));(S.dual?[0,1]:[0]).forEach(i=>{const T=cur(i);if(T&&!T.q&&T.p!=='::pc'&&ch.has(nk(T.p)))liveRefresh(i)});if([...TC.keys()].some(k=>ch.has(k)))treeRefresh()});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(cur(A).p==='::pc'&&!['back','fwd','up','ref','pc','graph','settings'].includes(a))return toast('Open a folder first');if(nav[a])nav[a](A);else if(a==='ref')reload();else ops[a]()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;$('#qs').blur();if(cur(A).p==='::pc'&&!['back','fwd','up','ref','pc','graph','settings'].includes(a))return toast('Open a folder first');if(nav[a])nav[a](A);else if(a==='ref')reload();else ops[a]()});
 // The New, Sort, View and More buttons open their menus underneath
-document.addEventListener('click',e=>{const b=e.target.closest('#top [data-m]');if(!b)return;const r=b.getBoundingClientRect();menu(r.left,r.bottom+4,CMDM[b.dataset.m](cur(A)),1)});
+document.addEventListener('click',e=>{const b=e.target.closest('#top [data-m],#actions [data-m],#favbar [data-m]');if(!b)return;$('#qs').blur();const r=b.getBoundingClientRect();menu(r.left,r.bottom+4,CMDM[b.dataset.m](cur(A)),1)});
 // Toolbar buttons don't take keyboard focus, so arrow keys and Enter keep working in the file list
-addEventListener('mousedown',e=>{if(e.target.closest('#top button,.navb button,.vsw button'))e.preventDefault()});
+addEventListener('mousedown',e=>{if(e.target.closest('#top button,#actions button,#favbar button,.navb button,.vsw button'))e.preventDefault()});
 let LD=null;
-addEventListener('mousedown',e=>{const g=e.target.closest('.gut');if(!g||e.button)return;e.preventDefault();LD={g,id:g.id,x:e.clientX,side:LY.side,split:LY.split,w:$('#panes').getBoundingClientRect().width-5};g.classList.add('on');document.body.style.cursor='col-resize'});
-addEventListener('mousemove',e=>{if(!LD)return;const dx=e.clientX-LD.x;if(LD.id==='g1')LY.side=Math.round(Math.max(140,Math.min(600,LD.side+dx)));else LY.split=Math.max(.15,Math.min(.85,LD.split+dx/LD.w));layApply()});
+addEventListener('mousedown',e=>{const g=e.target.closest('.gut');if(!g||e.button)return;e.preventDefault();LD={g,id:g.id,x:e.clientX,y:e.clientY,preview:LY.preview,side:LY.side,split:LY.split,w:$('#panes').getBoundingClientRect()[isStacked()?'height':'width']-5};g.classList.add('on');document.body.style.cursor=g.id==='g2'&&isStacked()?'row-resize':'col-resize'});
+addEventListener('mousemove',e=>{if(!LD)return;const dx=e.clientX-LD.x;if(LD.id==='g1')LY.side=Math.round(Math.max(140,Math.min(600,LD.side+dx)));else if(LD.id==='g3')LY.preview=Math.round(Math.max(220,Math.min(650,LD.preview-dx)));else LY.split=Math.max(.15,Math.min(.85,LD.split+(isStacked()?e.clientY-LD.y:dx)/LD.w));layApply()});
 addEventListener('mouseup',()=>{if(!LD)return;LD.g.classList.remove('on');document.body.style.cursor='';LD=null;laySave()});
-addEventListener('dblclick',e=>{const g=e.target.closest('.gut');if(!g)return;if(g.id==='g1')LY.side=LY0.side;else LY.split=LY0.split;layApply();laySave()});
+addEventListener('dblclick',e=>{const g=e.target.closest('.gut');if(!g)return;if(g.id==='g1')LY.side=LY0.side;else if(g.id==='g3')LY.preview=LY0.preview;else LY.split=LY0.split;layApply();laySave()});
 let RZ=null,RZ0=false;
 $('#panes').addEventListener('mousedown',e=>{const z=e.target.closest('.rz');if(!z||e.button)return;e.preventDefault();RZ={k:z.dataset.r,x:e.clientX,w:z.parentNode.getBoundingClientRect().width,z};z.classList.add('on');document.body.style.cursor='col-resize'});
 addEventListener('mousemove',e=>{if(!RZ)return;W[RZ.k]=Math.round(Math.max(40,Math.min(3000,RZ.w+e.clientX-RZ.x)));colApply()});
@@ -769,56 +769,56 @@ addEventListener('mouseup',()=>{if(!RZ)return;RZ.z.classList.remove('on');docume
 // Remembers each tab's scroll position, and draws more rows when scrolling past the ones drawn so far
 $('#panes').addEventListener('scroll',e=>{if(e.target.classList.contains('list')){const L=e.target,i=+L.closest('.pane').id[1],T=cur(i),c=L.parentNode.querySelector('.cols');if(c)c.scrollLeft=L.scrollLeft;T.st=L.scrollTop;
 if(!T.v&&$('#p'+i)._done<T.rows.length)rowsTo(i,Math.ceil((L.scrollTop+L.clientHeight)/S.density)+RBK)}},true);
-function colFit(k,i){const n=CK.indexOf(k);let w=0;[...($('#p'+i)._rc||[])].slice(0,3000).forEach(r=>{const c=r.children[n];if(!c)return;let x=c.scrollWidth;if(k==='name'){const t=[...c.querySelectorAll('.tx,.sbp')].pop();if(t)x=t.getBoundingClientRect().left-c.getBoundingClientRect().left+t.scrollWidth}w=Math.max(w,x)});
+function colFit(k,i){const n=visibleCols.indexOf(k);let w=0;[...($('#p'+i)._rc||[])].slice(0,3000).forEach(r=>{const c=r.children[n];if(!c)return;let x=c.scrollWidth;if(k==='name'){const t=[...c.querySelectorAll('.tx,.sbp')].pop();if(t)x=t.getBoundingClientRect().left-c.getBoundingClientRect().left+t.scrollWidth}w=Math.max(w,x)});
 W[k]=Math.round(Math.max(60,Math.min(3000,w+(k==='name'?14:10))));colApply();colSave()}
-const hide=()=>{$('#cm').style.display=$('#cs').style.display='none'};
+const hide=()=>{$('#cs').classList.remove('keyboard');$('#cm').style.display=$('#cs').style.display='none'};
 // Menu icons by label. An item can also name one with i:
 const MIC={Open:'open','Open with':'open','Open in new tab':'plus','Open in other pane':'panes',Cut:'cut',Copy:'copy',Paste:'paste',Duplicate:'copy','Copy to other pane':'copy','Move to other pane':'fwd','New folder with selection…':'folder',Rename:'ren',Delete:'trash','Delete permanently':'trash',Properties:'info',
 'New folder':'folder','New text file':'file','New Markdown note':'note',Refresh:'refresh','Open terminal here':'term','Copy path':'link','Copy as path':'link','Copy name':'copy','Show in Explorer':'ext','Open in Explorer':'ext','Send to':'send','Compress to ZIP':'zip',WinRAR:'zip','Create shortcut':'link',
 'Select all':'check',Undo:'undo',Redo:'redo',View:'view','Sort by':'sort','Group by':'group','Swap panes':'swap','Show this folder in the other pane':'panes','This PC':'pc','This PC graph view':'graph','Graph view':'graph',Pin:'star',Unpin:'star','Flat view (files in all subfolders)':'flat','Calculate folder sizes':'size','Duplicate tab':'copy','New tab':'plus','Close tab':'x','Reopen closed tab':'undo'};
 const miHtml=(it,n,key)=>{if(it==='-')return'<hr>';const tk=/^✓ /.test(it.l),l=tk?it.l.slice(2):it.l,on=it.c||tk,i=on?'check':it.i||MIC[l]||MIC[l.split(' ')[0]];return`<div class="mi${it.d?' dis':''}" data-${key}=${n}><span class="mic${on?' on':''}">${i?ic(i):''}</span><span class=ml>${esc(l)}</span><kbd>${it.sub?ic('chev'):esc(it.k||'')}</kbd></div>`};
-function menu(x,y,items,bare){if(!bare)items=[{l:'This PC',f:()=>go(A,'::pc')},{l:'This PC graph view',k:'Ctrl+G',f:gOpen},'-',...items];const m=$('#cm');m.innerHTML=items.map((it,n)=>miHtml(it,n,'n')).join('');m.style.cssText='display:block;left:0;top:0';m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-4))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-4))+'px';m.onclick=e=>{const d=e.target.closest('.mi');if(!d||items[+d.dataset.n].sub)return;hide();items[+d.dataset.n].f()};
-m.onmouseover=e=>{const d=e.target.closest('.mi'),it=d&&items[+d.dataset.n],s=$('#cs');if(!it||!it.sub){s.style.display='none';return}
-s.innerHTML=it.sub.map((x,k)=>miHtml(x,k,'k')).join('');s.style.cssText='display:block;left:0;top:0';const r=d.getBoundingClientRect();let L=r.right+2;if(L+s.offsetWidth>innerWidth)L=r.left-s.offsetWidth-2;s.style.left=L+'px';s.style.top=Math.max(4,Math.min(r.top-4,innerHeight-s.offsetHeight-4))+'px';
+function menu(x,y,items,bare){hide();const m=$('#cm');m.innerHTML=items.map((it,n)=>miHtml(it,n,'n')).join('');m.style.cssText='display:block;left:0;top:0';m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-4))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-4))+'px';m.onclick=e=>{const d=e.target.closest('.mi');if(!d||d.classList.contains('dis')||items[+d.dataset.n].sub)return;hide();items[+d.dataset.n].f()};
+m.onmouseover=e=>{const d=e.target.closest('.mi'),it=d&&items[+d.dataset.n],s=$('#cs');if(!it||it.d||!it.sub){s.style.display='none';return}
+s.innerHTML=it.sub.map((x,k)=>miHtml(x,k,'k')).join('');s.style.cssText='display:block;left:0;top:0';const r=d.getBoundingClientRect();let L=r.right+2;if(L+s.offsetWidth>innerWidth)L=r.left-s.offsetWidth-2;s.style.left=Math.max(4,L)+'px';s.style.top=Math.max(4,Math.min(r.top-4,innerHeight-s.offsetHeight-4))+'px';
 s.onclick=ev=>{const k=ev.target.closest('.mi');if(!k)return;const x=it.sub[+k.dataset.k];if(x.d)return;hide();x.f()}}}
 function fileMenu(T,ap=[]){const r=T.rows[T.f],one=T.sel.size===1,dir=one&&r.dir,p=rp(T,r),nmR=one?r.name.replace(/\.[^.]*$/,''):base(T.p),arch=one&&/^(rar|zip|7z|tar|gz|bz2|xz|cab|iso|arj|lzh|tgz)$/.test(ext(r.name));
 const st=sendItems(T),x=ext(r.name);
-return[{l:'Open',k:'Enter',f:()=>open(A,T.f)},
-...(dir?[{l:'Open in new tab',f:()=>newTab(A,p)},{l:'Open in other pane',d:!S.dual,f:()=>go(1-A,p)},{l:isPinned(p)?'Unpin from Quick access':'Pin to Quick access',f:()=>pinToggle(p)}]:[]),
-...(one&&!r.dir?[{l:'Open with',sub:[...ap.map(a=>({l:a.name,f:()=>fsx.openapp(a.exe,p)})),{l:'Choose another app…',f:()=>fsx.openwith(p)}]}]:[]),'-',
-{l:'Cut',k:'Ctrl+X',f:ops.clipcut},{l:'Copy',k:'Ctrl+C',f:ops.clipcopy},{l:'Paste',k:'Ctrl+V',d:!CB,f:ops.paste},'-',
-{l:'Copy to other pane',k:'F5',d:!S.dual,f:ops.copy},{l:'Move to other pane',k:'F6',d:!S.dual,f:ops.move},{l:'Duplicate',f:ops.dupl},{l:'New folder with selection…',f:ops.mksel},'-',
-{l:'Copy path',f:ops.cpath},{l:'Copy as path',k:'Ctrl+Shift+C',f:ops.cpathq},{l:'Copy name',f:ops.cname},{l:'Show in Explorer',f:ops.show},{l:'Send to',d:!st.length,sub:st},'-',
-{l:'Compress to ZIP',f:ops.zip},{l:'WinRAR',sub:[{l:'Add to archive…',f:()=>ops.rar('ask')},{l:`Add to "${nmR}.rar"`,f:()=>ops.rar('rar')},{l:`Add to "${nmR}.zip"`,f:()=>ops.rar('zip')},...(arch?[{l:'Extract files…',f:()=>ops.rar('to')},{l:'Extract Here',f:()=>ops.rar('here')},{l:`Extract to "${nmR}\\"`,f:()=>ops.rar('dir')}]:[])]},...(one&&ext(r.name)==='zip'?[{l:'Extract here',f:ops.unzip}]:[]),{l:'Create shortcut',f:ops.link},'-',
-{l:r.dir?'Select all folders':x?`Select all .${x} files`:'Select all files without an extension',f:ops.sametype},'-',
-{l:T.sel.size>1?`Rename ${T.sel.size} items…`:'Rename',k:'F2',d:!T.sel.size,f:ops.ren},{l:'Delete',k:'Del',f:ops.del},{l:'Delete permanently',k:'Shift+Del',f:ops.delperm},'-',
-{l:'Properties',k:'Alt+Enter',f:()=>ops.props()}]}
+return [{l:'Open',k:'Enter',f:()=>open(A,T.f)},
+...(dir?[{l:'Open in',i:'open',sub:[{l:'Open in new tab',f:()=>newTab(A,p)},{l:'Open in other pane',d:!S.dual,f:()=>go(1-A,p)},{l:'New window',f:()=>newWindow(p)}]},{l:isPinned(p)?'Unpin from Quick access':'Pin to Quick access',f:()=>pinToggle(p)}]:[]),
+...(one&&!r.dir?[{l:'Open with',sub:[...ap.map(a=>({l:a.name,f:()=>launchFile(p,a.exe)})),{l:'Choose another app…',f:()=>fsx.openwith(p)}]}]:[]),'-',
+{l:'Cut',k:'Ctrl+X',f:ops.clipcut},{l:'Copy',k:'Ctrl+C',f:ops.clipcopy},{l:'Paste',k:'Ctrl+V',f:ops.paste},'-',
+{l:'Organize',i:'folder',sub:[{l:'Copy to other pane',k:S.windowsKeys?'':'F5',d:!S.dual,f:ops.copy},{l:'Move to other pane',k:S.windowsKeys?'':'F6',d:!S.dual,f:ops.move},{l:'Duplicate',f:ops.dupl},{l:'New folder with selection…',f:ops.mksel},{l:'Create shortcut',f:ops.link},{l:r.dir?'Select all folders':x?`Select all .${x} files`:'Select all files without an extension',f:ops.sametype}]},
+{l:'Copy details',i:'link',sub:[{l:'Copy path',f:ops.cpath},{l:'Copy as path',k:'Ctrl+Shift+C',f:ops.cpathq},{l:'Copy name',f:ops.cname}]},{l:'Add to collection',i:'group',sub:collectionItems(T)},{l:'Send to',d:!st.length,sub:st},'-',
+{l:'Compress to ZIP',f:ops.zip},{l:'WinRAR',sub:[{l:'Add to archive…',f:()=>ops.rar('ask')},{l:`Add to "${nmR}.rar"`,f:()=>ops.rar('rar')},{l:`Add to "${nmR}.zip"`,f:()=>ops.rar('zip')},...(arch?[{l:'Extract files…',f:()=>ops.rar('to')},{l:'Extract Here',f:()=>ops.rar('here')},{l:`Extract to "${nmR}\\"`,f:()=>ops.rar('dir')}]:[])]},...(one&&ext(r.name)==='zip'?[{l:'Extract here',f:ops.unzip}]:[]),'-',
+
+{l:T.sel.size>1?`Rename ${T.sel.size} items…`:'Rename',k:'F2',d:!T.sel.size,f:ops.ren},{l:'Delete',k:'Del',f:ops.del},{l:'More actions',i:'more',sub:[{l:'Delete permanently',k:'Shift+Del',f:ops.delperm},...fileExtrasAdvanced(T,p)]},'-',
+...fileExtras(T,p),{l:'Properties',k:'Alt+Enter',f:()=>ops.props()}]}
 // Shared by the right-click menu and the Sort and View buttons
 const resort=(T,f)=>()=>{const k=selKeep(T);f();sortRows(T);reselect(T,k);vwSave(T);T.ns=1;draw(A)};
-const sortItems=T=>[...[['name','Name'],['size','Size'],['type','Type'],['mtime','Date modified']].map(([k,l])=>({l,c:T.sk===k,f:resort(T,()=>{T.sk=k})})),'-',{l:'Ascending',c:T.asc,f:resort(T,()=>{T.asc=true})},{l:'Descending',c:!T.asc,f:resort(T,()=>{T.asc=false})}];
+const sortItems=T=>[...Object.entries(titles).map(([k,l])=>({l,c:T.sk===k,f:resort(T,()=>{T.sk=k})})),'-',{l:'Ascending',c:T.asc,f:resort(T,()=>{T.asc=true})},{l:'Descending',c:!T.asc,f:resort(T,()=>{T.asc=false})}];
 const groupItems=T=>[['none','None'],...GBS.map(k=>[k,GBN[k]])].map(([k,l])=>({l,c:(gbOf(T)||'none')===k,f:()=>{T.gb=k;sortRows(T);T.sel=new Set();T.f=0;vwSave(T);draw(A)}}));
 const viewItems=T=>[...[[0,'Details','list'],[64,'Small thumbnails','view'],[96,'Medium thumbnails','view'],[160,'Large thumbnails','view'],[256,'Extra large thumbnails','view']].map(([v,l,i])=>({l,i,c:(T.v||0)===v,d:T.p==='::pc',f:()=>viewSet(A,v)})),'-',
 {l:'Compact rows',c:S.density==='22',f:()=>{S.density=S.density==='22'?SD.density:'22';sChanged('density')}},{l:'Hidden files',i:'eye',k:'Ctrl+H',c:S.hidden,f:hidToggle},{l:'File name extensions',c:S.ext,f:()=>{S.ext=!S.ext;sChanged('ext')}},{l:'Item check boxes',c:S.chk,f:()=>{S.chk=!S.chk;sChanged('chk')}},'-',
-{l:'Navigation pane',i:'side',c:!$('#side').hidden,f:()=>$('#bs').click()},{l:'Preview pane',i:'prev',k:'Alt+P',c:showPrev,f:()=>$('#bp').click()},{l:'Dual-pane layout',i:'panes',c:S.dual,f:()=>{S.dual=!S.dual;sChanged('dual')}}];
+{l:'Choose columns…',i:'list',f:columnDialog},{l:'Details pane',i:'info',k:'Alt+Shift+P',c:S.prev&&S.details,f:()=>togglePreview(true)},{l:'Navigation pane',i:'side',c:!$('#side').hidden,f:()=>$('#bs').click()},{l:'Preview pane',i:'prev',k:'Alt+P',c:showPrev&&!S.details,f:()=>$('#bp').click()},{l:'Dual-pane layout',i:'panes',c:S.dual,f:()=>{toggleDual()}}];
 function bgMenu(T){const fl=T.q==='kind:file';
-return[{l:'New folder',k:'Ctrl+Shift+N',f:ops.mk},{l:'New text file',f:()=>ops.mkfile('New file.txt')},{l:'New Markdown note',f:()=>ops.mkfile('Untitled.md')},'-',
-{l:'Paste',k:'Ctrl+V',d:!CB,f:ops.paste},{l:UNDO.length?'Undo '+UNDO.at(-1).l:'Undo',k:'Ctrl+Z',d:!UNDO.length,f:()=>undoRun()},{l:REDO.length?'Redo '+REDO.at(-1).l:'Redo',k:'Ctrl+Y',d:!REDO.length,f:()=>undoRun(1)},'-',
+return [{l:'New',i:'plus',sub:[{l:'New folder',k:'Ctrl+Shift+N',f:ops.mk},{l:'New text file',f:()=>ops.mkfile('New file.txt')},{l:'New Markdown note',f:()=>ops.mkfile('Untitled.md')}]},'-',
+{l:'Paste',k:'Ctrl+V',f:ops.paste},{l:UNDO.length?'Undo '+UNDO.at(-1).l:'Undo',k:'Ctrl+Z',d:!UNDO.length,f:()=>undoRun()},{l:REDO.length?'Redo '+REDO.at(-1).l:'Redo',k:'Ctrl+Y',d:!REDO.length,f:()=>undoRun(1)},'-',
 {l:'View',sub:viewItems(T)},{l:'Sort by',sub:sortItems(T)},{l:'Group by',sub:groupItems(T)},'-',
-{l:'Select all',k:'Ctrl+A',f:ops.all},{l:'Select none',f:ops.none},{l:'Invert selection',f:ops.inv},{l:'Select by pattern…',f:ops.pat},'-',
+{l:'Select',i:'check',sub:[{l:'Select all',k:'Ctrl+A',f:ops.all},{l:'Select none',f:ops.none},{l:'Invert selection',f:ops.inv},{l:'Select by pattern…',f:ops.pat}]},'-',
 {l:'Flat view (files in all subfolders)',c:fl,f:()=>fl?clearSearch(A):ops.flat()},{l:'Calculate folder sizes',d:!T.rows.some(r=>r.dir&&!r.dsz),f:ops.dsz},'-',
-{l:'Show this folder in the other pane',d:!S.dual,f:ops.mirror},{l:'Swap panes',d:!S.dual,f:ops.swap},'-',
+{l:'Panes',i:'panes',sub:[{l:'Show this folder in the other pane',d:!S.dual,f:ops.mirror},{l:'Swap panes',d:!S.dual,f:ops.swap}]},'-',
 {l:'Refresh',f:reload},{l:'Open terminal here',f:ops.term},{l:'Open in Explorer',f:()=>fsx.open(T.p)},{l:'Copy path',f:()=>{fsx.clip(T.p);toast('Path copied',1)}},{l:isPinned(T.p)?'Unpin this folder from Quick access':'Pin this folder to Quick access',f:()=>pinToggle(T.p)},'-',
 {l:'Properties',f:()=>ops.props(T.p)}]}
 // Menus for the New, Sort, View and More buttons
 const CMDM={new:()=>[{l:'Folder',i:'folder',k:'Ctrl+Shift+N',f:ops.mk},{l:'Text file',i:'file',f:()=>ops.mkfile('New file.txt')},{l:'Markdown note',i:'note',f:()=>ops.mkfile('Untitled.md')}],
 sort:T=>[...sortItems(T),'-',{l:'Group by',sub:groupItems(T)}],view:viewItems,
-more:T=>{const pc=T.p==='::pc',fl=T.q==='kind:file';return[{l:'Select all',k:'Ctrl+A',d:pc,f:ops.all},{l:'Select none',d:pc,f:ops.none},{l:'Invert selection',d:pc,f:ops.inv},{l:'Select by pattern…',d:pc,f:ops.pat},'-',
+more:T=>{const pc=T.p==='::pc',fl=T.q==='kind:file';return [...toolItems(T),'-',{l:'Select',d:pc,i:'check',sub:[{l:'Select all',k:'Ctrl+A',d:pc,f:ops.all},{l:'Select none',d:pc,f:ops.none},{l:'Invert selection',d:pc,f:ops.inv},{l:'Select by pattern…',d:pc,f:ops.pat}]},'-',
 {l:UNDO.length?'Undo '+UNDO.at(-1).l:'Undo',k:'Ctrl+Z',d:!UNDO.length,f:()=>undoRun()},{l:REDO.length?'Redo '+REDO.at(-1).l:'Redo',k:'Ctrl+Y',d:!REDO.length,f:()=>undoRun(1)},'-',
 {l:'Flat view (files in all subfolders)',c:fl,d:pc,f:()=>fl?clearSearch(A):ops.flat()},{l:'Calculate folder sizes',d:pc||!T.rows.some(r=>r.dir&&!r.dsz),f:ops.dsz},'-',
 {l:'Show this folder in the other pane',d:!S.dual,f:ops.mirror},{l:'Swap panes',d:!S.dual,f:ops.swap},'-',
 {l:'Open terminal here',d:pc,f:ops.term},{l:'Open in Explorer',d:pc,f:()=>fsx.open(T.p)},{l:'Graph view',k:'Ctrl+G',f:gOpen},'-',{l:'Properties',k:'Alt+Enter',d:pc,f:()=>ops.props()}]}};
 // Cut, copy, rename and delete need a selection; paste needs something on the clipboard
-function cmdState(){const T=cur(A),pc=T.p==='::pc',set=(b,v)=>{if(b.disabled!==v)b.disabled=v};$('#top').querySelectorAll('[data-a]').forEach(b=>set(b,pc||(b.dataset.a==='paste'?!CB:!T.sel.size)));$('#top').querySelectorAll('[data-m=new],[data-m=sort]').forEach(b=>set(b,pc))}
+function cmdState(){commandState(cur(A))}
 addEventListener('mousedown',e=>{if(!e.target.closest('#cm,#cs'))hide()});addEventListener('blur',hide);
 const APPS=new Map();
 let PLACES=[],DRIVES=[],SENDV=[];
@@ -835,18 +835,18 @@ function sideRender(){const st=$('#side').scrollTop;
 const it=(p,n,t,d=0,icn='folder',lab)=>{const k=nk(p),c=TC.get(k),pc=p==='::pc',op=!pc&&TREE.has(k)&&c&&c.kids.length>0,em=pc||(c&&!c.kids.length);
 return`<div class=si data-p="${esc(p)}" data-t=${t} title="${esc(p)}" style="padding-left:${10+d*14}px"><b class="cr${op?' o':''}${em?' e':''}">${ic('chev')}</b>${ic(icn)}${lab||`<span class=sl>${esc(n)}</span>`}</div>`+(op?c.kids.map(x=>it(join(p,x),x,'sub',d+1)).join(''):'')};
 const dr=d=>{const u=d.total?1-d.free/d.total:0;return it(d.p,drv(d),'drive',0,'drive',`<span class=sdw><span class=sl>${esc(drv(d))}</span>${d.total?`<i class=du><i class="${u>.9?'hi':''}" style="width:${(u*100).toFixed(1)}%"></i></i>`:''}</span>`)};
-$('#side').innerHTML=(PIN.length?'<h6>Quick access</h6>'+PIN.map(p=>it(p,base(p),'pin')).join(''):'')+'<h6>Places</h6>'+[['This PC','::pc'],...PLACES].map(([n,p])=>it(p,n,'place',0,p==='::pc'?'pc':PIC[n]||'folder')).join('')+'<h6>Drives</h6>'+DRIVES.map(dr).join('');$('#side').scrollTop=st;sideMark()}
-function pinToggle(p){const k=nk(p),i=PIN.findIndex(x=>nk(x)===k);if(i>=0){PIN.splice(i,1);toast('Unpinned '+base(p),1)}else{PIN.push(p);toast('Pinned '+base(p)+' to Quick access',1)}pinSave();sideRender()}
+renderSidebar(it,dr);renderFavorites();$('#side').scrollTop=st;sideMark()}
+function pinToggle(p){const k=nk(p),i=PIN.findIndex(x=>nk(x)===k);if(i>=0){PIN.splice(i,1);toast('Unpinned '+base(p),1)}else{PIN.push(p);toast('Pinned '+base(p)+' to Quick access',1)}pinSave();updateHome()}
 async function doSend(t,T){const s=sp(T);if(!s.length)return;toast('Sending…',1);const r=await fsx.sendto(t.id,s);r.ok?toast(`Sent ${s.length} item${s.length>1?'s':''} to ${t.name}`,1):toast(r.e);reload()}
 async function copyTo(d,T){transfer('copy',sp(T),d.p)}
 const sendItems=T=>[...SENDV.map(t=>({l:t.name,f:()=>doSend(t,T)})),...DRIVES.filter(d=>/^[A-Za-z]:/.test(d.p)&&d.p.slice(0,2).toLowerCase()!==T.p.slice(0,2).toLowerCase()).map(d=>({l:drv(d),f:()=>copyTo(d,T)}))];
 addEventListener('contextmenu',async e=>{e.preventDefault();const X=e.clientX,Y=e.clientY,si=e.target.closest('.si'),pn=e.target.closest('.pane'),hb=e.target.closest('[data-a=back],[data-a=fwd]');
 if(hb)return histMenu(X,Y,hb.dataset.a==='back'?-1:1);
-if(si){const p=si.dataset.p,pn2=si.dataset.t!=='drive'&&p!=='::pc';return menu(X,Y,[{l:'Open',f:()=>go(A,p)},{l:'Open in new tab',f:()=>newTab(A,p)},{l:'Open in other pane',d:!S.dual,f:()=>go(1-A,p)},'-',{l:'Copy path',f:()=>fsx.clip(p)},{l:'Open in Explorer',f:()=>fsx.open(p)},...(pn2?['-',{l:isPinned(p)?'Unpin from Quick access':'Pin to Quick access',f:()=>pinToggle(p)}]:[])])}
+if(sideContext(e,X,Y))return;if(si){const p=si.dataset.p,pn2=si.dataset.t!=='drive'&&p!=='::pc';return menu(X,Y,[{l:'Open',f:()=>go(A,p)},{l:'Open in new tab',f:()=>newTab(A,p)},{l:'Open in other pane',d:!S.dual,f:()=>go(1-A,p)},'-',...pinActions(p),{l:'Copy path',f:()=>fsx.clip(p)},{l:'Open in Explorer',f:()=>fsx.open(p)},...(pn2?['-',{l:isPinned(p)?'Unpin from Quick access':'Pin to Quick access',f:()=>pinToggle(p)}]:[])])}
 if(!pn)return;const i=+pn.id[1];if(i!==A)setA(i);const P=panes[i],T=cur(i),r=e.target.closest('.row'),tb=e.target.closest('[data-k]');
-if(tb){const k=+tb.dataset.k;return menu(X,Y,[{l:'New tab',k:'Ctrl+T',f:()=>newTab(i,T.p)},{l:'Duplicate tab',f:()=>newTab(i,P.tabs[k].p)},{l:'Reopen closed tab',k:'Ctrl+Shift+T',d:!CLOSED.length,f:reopenTab},'-',{l:'Close tab',k:'Ctrl+W',d:P.tabs.length<2,f:()=>closeTab(i,k)},{l:'Close other tabs',d:P.tabs.length<2,f:()=>{P.tabs=[P.tabs[k]];P.t=0;draw(i)}}])}
-if(T.p==='::pc'){const c=e.target.closest('[data-go]'),d=c&&c.dataset.go;return menu(X,Y,d&&d!=='::pc'?[{l:'Open',f:()=>go(i,d)},{l:'Open in new tab',f:()=>newTab(i,d)},{l:'Open in other pane',d:!S.dual,f:()=>go(1-i,d)}]:[{l:'Refresh',f:reload}])}
-if(r){const n=+r.dataset.n;if(T.sel.has(n)){T.f=n}else pick(T,n,'o');upd(i);let ap=[];const f0=T.rows[T.f];if(T.sel.size===1&&f0&&!f0.dir){const x=ext(f0.name);if(!APPS.has(x)){const v=await fsx.apps(x);APPS.set(x,v.ok&&Array.isArray(v.v)?v.v:[])}ap=APPS.get(x)}return menu(X,Y,fileMenu(T,ap))}
+if(tb)return menu(X,Y,tabItems(i,+tb.dataset.k),true);if(e.target.closest('.cols'))return menu(X,Y,columnItems(),true);
+if(T.p==='::pc'){const c=e.target.closest('[data-go]'),d=c&&c.dataset.go;return menu(X,Y,d&&d!=='::pc'?[{l:isPinned(d)?'Unpin from Quick access':'Pin to Quick access',f:()=>pinToggle(d)},{l:'Open',f:()=>go(i,d)},{l:'Open in new tab',f:()=>newTab(i,d)},{l:'Open in other pane',d:!S.dual,f:()=>go(1-i,d)}]:[{l:'Refresh',f:reload}])}
+if(r){const n=+r.dataset.n;if(T.sel.has(n)){T.f=n}else pick(T,n,'o');upd(i);let ap=[];const f0=T.rows[T.f];if(T.sel.size===1&&f0&&!f0.dir){const x=ext(f0.name);if(!APPS.has(x)){const v=await fsx.apps(x);APPS.set(x,v.ok&&Array.isArray(v.v)?v.v:[])}ap=APPS.get(x)}if(cur(i)!==T||T.rows[T.f]!==f0||!T.sel.size)return;return menu(X,Y,fileMenu(T,ap))}
 menu(X,Y,bgMenu(T))});
 const KF={Enter:()=>open(A,cur(A).f),F2:ops.ren,F5:ops.copy,F6:ops.move,F7:ops.mk,Delete:e=>e.shiftKey?ops.delperm():ops.del()};
 // Type-ahead find: typing jumps to the first name that starts with the typed text. Repeating one letter cycles through the names that start with it.
@@ -868,12 +868,12 @@ else if(k==='PageUp'||k==='PageDown'){const d=k==='PageDown'?1:-1,h=rowsPer(i);i
 else{const d=k==='ArrowDown'?1:-1;n=g?gridStep(i,d,n):n+d}
 n=Math.max(0,Math.min(N-1,n));if(c&&!s)T.f=n;else pick(T,n,s?'r':'o');upd(i);return true}
 function menuAtFocus(){const el=$('#p'+A),r=rowAt(A,cur(A).f),t=r||el.querySelector('.list');if(!t)return;const b=t.getBoundingClientRect();t.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,clientX:b.left+(r?40:20),clientY:r?b.bottom-4:b.top+20}))}
-addEventListener('keydown',e=>{if($('#dlg').open||$('#rnd').open)return;const T=cur(A),k=e.key,c=e.ctrlKey||e.metaKey,s=e.shiftKey,a=e.altKey,L=k.length===1?k.toLowerCase():k;
+addEventListener('keydown',e=>{if(e.defaultPrevented||$('#tool').open||$('#dlg').open||$('#rnd').open)return;const T=cur(A),k=e.key,c=e.ctrlKey||e.metaKey,s=e.shiftKey,a=e.altKey,L=k.length===1?k.toLowerCase():k;
 if(DG&&k==='Escape'){dragEnd();return}
-if(e.target.id==='qs'){if(k==='Enter')runSearch(A,e.target.value);else if(k==='Escape'){if(e.target.value||T.q||T.flt){e.target.value='';clearSearch(A)}else e.target.blur()}else if(k==='ArrowDown')e.target.blur();else return;e.preventDefault();return}
+if(e.target.id==='qs'){if(k==='Enter'){if(T.p==='::pc')$('#p'+A+' .pc :is(.pcc,.recent-row):not([hidden])')?.click();else runSearch(A,e.target.value)}else if(k==='Escape'){if(T.pending||e.target.value||T.q||T.flt){e.target.value='';clearSearch(A);queryState(T)}else e.target.blur()}else if(k==='ArrowDown')e.target.blur();else return;e.preventDefault();return}
 if(e.target.matches('input:not([type=checkbox]),textarea,select'))return;
 if($('#sv').style.display==='block'){if(k==='Escape')sClose();return}if($('#gv').style.display==='block'){if(k==='Escape')gClose();return}
-if(c&&k==='Tab')tabStep(A,s?-1:1);
+if(runShortcut(e)||extraKey(e,T,k,L,c,s,a)){e.preventDefault();return}if(c&&k==='Tab')tabStep(A,s?-1:1);
 else if(c&&!s&&!a&&/^[1-9]$/.test(k)){const P=panes[A],n=k==='9'?P.tabs.length-1:+k-1;if(n<P.tabs.length){P.t=n;tabShow(A)}}
 else if(c&&s&&/^Digit[12346]$/.test(e.code))viewSet(A,{Digit1:256,Digit2:160,Digit3:96,Digit4:64,Digit6:0}[e.code]);
 else if(c&&s&&L==='t')reopenTab();else if(c&&L==='t')newTab(A,T.p);else if(c&&L==='w')closeTab(A,panes[A].t);
@@ -883,7 +883,7 @@ else if(c&&(L==='f'||L==='e')||k==='F3'){const q=$('#qs');q.focus();q.select()}
 else if(c&&L==='h')hidToggle();else if(c&&L==='g')gOpen();else if(c&&k===',')sOpen();
 else if(a&&k==='ArrowLeft')nav.back(A);else if(a&&k==='ArrowRight')nav.fwd(A);else if(a&&k==='ArrowUp')nav.up(A);else if(a&&L==='p')$('#bp').click();
 else if(k==='Tab'&&!a){if(S.dual)setA(1-A)}
-else if(k==='Escape'){hide();if(T.q||T.flt)clearSearch(A)}
+else if(k==='Escape'){hide();if(T.pending||T.q||T.flt)clearSearch(A)}
 else if(k==='Backspace'&&!c&&!a)nav.up(A);
 else if(T.p==='::pc')return;
 else if(c&&s&&L==='n')ops.mk();else if(c&&s&&L==='c')ops.cpathq();
@@ -894,8 +894,8 @@ else if(/^(Arrow(Up|Down|Left|Right)|Home|End|Page(Up|Down))$/.test(k)){if(!navK
 else if(k===' '&&!TA.s&&!a){if(T.rows.length){pick(T,T.f,'t');upd(A)}}
 else if(k.length===1&&!c&&!a)typeAhead(k);
 else if(KF[k]&&!c&&!a)KF[k](e);else return;e.preventDefault()});
-function pcHtml(v){const card=([n,p])=>`<div class=pcc data-go="${esc(p)}">${ic(PIC[n]||'folder')}<span class=pct><b>${esc(n)}</b></span></div>`;
-return`<h3>Folders</h3><div class=pcg>${v.places.map(card).join('')}</div><h3>Drives</h3><div class=pcg>${v.drives.map(d=>{const u=d.total?1-d.free/d.total:0;return`<div class=pcc data-go="${esc(d.p)}">${ic('drive')}<span class=pct><b>${esc(drv(d))}</b><span class=bar><i style="width:${u*100}%" class="${u>.9?'hi':''}"></i></span><small>${d.total?fmt(d.free)+' free of '+fmt(d.total):''}</small></span></div>`}).join('')}</div>`}
+function pcHtml(v){return homeHtml(v)}
+
 const G={n:[],l:[],map:new Map(),z:1,ox:0,oy:0,alpha:1,files:false,rep:2500,dist:60,hov:null,drag:null,pan:null,raf:0,w:0,h:0},cv=$('#gc');
 // Graph colors come from the theme, read when the graph opens
 const gTok=()=>{const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim();return{ac:g('--ac'),tx:g('--tx'),mu:g('--mu'),fa:g('--fa')}};
@@ -930,13 +930,13 @@ cv.ondblclick=e=>{const n=gHit(e);if(!n)return;clearTimeout(G.ct);if(n.kind==='f
 cv.onwheel=e=>{e.preventDefault();const s=gp(e),[wx,wy]=gw(s),z=Math.max(.2,Math.min(4,G.z*(e.deltaY<0?1.12:.9)));G.ox=s[0]-G.w/2-wx*z;G.oy=s[1]-G.h/2-wy*z;G.z=z};
 $('#gf').onchange=e=>G.files=e.target.checked;$('#gr').oninput=e=>{G.rep=+e.target.value;G.alpha=1};$('#gd').oninput=e=>{G.dist=+e.target.value;G.alpha=1};$('#gx').onclick=gClose;
 addEventListener('resize',()=>$('#gv').style.display==='block'&&gSize());
-$('#bs').onclick=e=>{const s=$('#side');s.hidden=!s.hidden;$('#g1').hidden=s.hidden;e.currentTarget.classList.toggle('on',!s.hidden)};
+$('#bs').onclick=()=>{S.sidebar=!S.sidebar;sChanged('sidebar')};
 $('#bg').onclick=sOpen;
-$('#bp').onclick=e=>{showPrev=S.prev=!showPrev;sSave();$('#pv').hidden=!showPrev;e.currentTarget.classList.toggle('on',showPrev);prev()};
-(async()=>{stars();sApply();colApply();const pv=(await fsx.pcinfo()).v,places=pv.places,drives=pv.drives;
-PLACES=places;DRIVES=drives;sideRender();fsx.sendto_list().then(r=>{if(r.ok&&Array.isArray(r.v))SENDV=r.v});
-$('#side').onclick=e=>{const s=e.target.closest('.si');if(!s)return;if(e.target.closest('.cr')){if(!e.target.classList.contains('e'))treeToggle(s.dataset.p);return}go(A,s.dataset.p)};
-const sp0=S.start==='pc'?'::pc':(places.find(([n])=>n===S.start)||[])[1]||'::pc';let ss=null;if(S.restore)try{ss=JSON.parse(localStorage.getItem('vo.session')||'null')}catch{}
-for(const i of[0,1]){const L=Array.isArray(ss?.p?.[i]?.tabs)?ss.p[i].tabs.filter(x=>typeof x==='string'&&x):[];if(!L.length){await newTab(i,sp0);continue}for(const p of L)await newTab(i,p);panes[i].t=Math.max(0,Math.min(ss.p[i].t|0,L.length-1));await tabShow(i)}
-setA(ss?.A===1&&S.dual?1:0);$('#qs').addEventListener('input',e=>{clearTimeout(fltH);fltH=setTimeout(()=>fltType(e.target.value.trim()),120)})})();
+$('#bp').onclick=()=>togglePreview(false);
+</script><script src="workspace.js"></script><script src="utilities.js"></script><script src="commands.js"></script><script src="panes.js"></script><script src="photos.js"></script><script src="toolbar.js"></script><script>(async()=>{sApply();colApply();const pv=(await fsx.pcinfo()).v,places=pv.places,drives=pv.drives;
+secondaryWindow=!!pv.initial;PLACES=places;DRIVES=drives;sideRender();fsx.sendto_list().then(r=>{if(r.ok&&Array.isArray(r.v))SENDV=r.v});
+$('#side').onclick=e=>{if(sideClick(e))return;const s=e.target.closest('.si');if(!s)return;if(e.target.closest('.cr')){if(!e.target.classList.contains('e'))treeToggle(s.dataset.p);return}go(A,s.dataset.p)};
+const startFolder=k=>places.find(([name])=>name===k)?.[1]||'::pc';let ss=null;if(S.restore&&!secondaryWindow)try{ss=JSON.parse(localStorage.getItem('vo.session')||'null')}catch{}if(legacyLayout&&ss?.p?.length===2&&ss.p.every(x=>x?.tabs?.length===1&&x.tabs[0]==='::pc'))ss=null;
+for(const i of[0,1]){const L=Array.isArray(ss?.p?.[i]?.tabs)?validTabs(ss.p[i].tabs):[];if(!L.length){await newTab(i,i?startFolder(S.rightStart):pv.initial||startFolder(S.start));continue}for(const p of L)await newTab(i,p.p,false,p);panes[i].t=Math.max(0,Math.min(ss.p[i].t|0,L.length-1));await tabShow(i)}
+if(legacyLayout&&!secondaryWindow)sSave();setA(ss?.A===1&&S.dual?1:0);$('#qs').addEventListener('input',e=>{queryState(cur(A));const tab=cur(A);clearTimeout(fltH);fltH=setTimeout(()=>cur(A)===tab&&fltType(e.target.value.trim()),120)})})();
 </script>

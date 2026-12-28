@@ -4970,11 +4970,13 @@ name = "zanes-file-explorer"
 version = "0.3.0"
 dependencies = [
  "arboard",
+ "clipboard-win",
  "dirs 5.0.1",
  "notify",
  "open",
  "serde",
  "serde_json",
+ "sha2",
  "sysinfo",
  "tauri",
  "tauri-build",

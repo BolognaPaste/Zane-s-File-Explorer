@@ -1,0 +1,33 @@
+# Feature comparison
+
+The starting point already had tabs, two panes, live folder updates, file previews, multi-rename, archive actions, drag and drop, conflict handling, progress, cancellation, undo, redo, folder-specific sorting and a graph view. This comparison records the additional behavior and the important differences from the reference products.
+
+## Working with two folders
+
+| Reference | What the app does | Limits |
+| --- | --- | --- |
+| [Opus dual display](https://docs.dopus.com/doku.php?id=basic_concepts:the_lister:dual_display) and [source and destination](https://docs.dopus.com/doku.php?id=basic_concepts:source_and_destination) | Two independent displays share one window. The blue bar identifies the active source. Each side has history, path entry, tabs, selection, counts and available space. Copy Files and Move target the opposite folder. | F5 and F6 retain the original transfer bindings by default. The Windows keys option changes them to refresh and focus navigation. |
+| [Opus locked tabs](https://docs.dopus.com/doku.php?id=basic_concepts:the_lister:tabs:locked_tabs) and [tab groups](https://docs.dopus.com/doku.php?id=basic_concepts:the_lister:tabs) | Lock a tab to its current folder, rename it, choose a color, drag it to reorder, or save a group. Navigation from a locked tab opens a new tab. | One lock mode. Groups append to the active pane. The last tab in each pane stays open. |
+| [Opus navigation lock](https://docs.dopus.com/doku.php?id=basic_concepts:the_lister:dual_display) | Layout → Link navigation pairs the current roots and follows matching relative paths. | Changing tabs, leaving the paired roots or encountering a missing folder unlinks them. Missing directories are never created automatically. |
+| [Opus synchronization](https://docs.dopus.com/doku.php?id=file_operations:copying_moving_and_deleting_files:copying_updated_files:synchronize) | Tools → Compare and sync checks names, sizes and modification times. Review the differences and copy checked files from the active side. New and newer files start checked. Existing targets use the normal conflict prompt. | One direction and one directory level. This does not mirror deletions, compare file contents or recursively synchronize trees. |
+| [Opus duplicate finder](https://docs.dopus.com/doku.php?id=additional_functionality:duplicate_file_finder) | Tools → Find duplicates recursively groups same-size candidates by SHA-256. Select a path to reveal it. The file context menu also offers a single-file checksum. | Read-only results. Skips links and Windows reparse points. Identical paths to hard-linked content can represent the same storage. |
+| [Opus collections](https://docs.dopus.com/doku.php?id=basic_concepts:virtual_file_system:file_collections) | Select items and use Add to collection. Tools → Saved items reopens references. | Collections, color labels, favorites and recent items store local paths. External moves and renames can make references stale. |
+
+## Windows conventions and customization
+
+| Reference | Behavior and scope |
+| --- | --- |
+| [File Explorer in Windows](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows) | Quick access, favorites, recent files, compact rows, hidden files, extensions, and separate preview and details modes. The recent list tracks files opened here. Disable it in Settings to clear that history. Network and Recycle Bin open the corresponding Windows shell folders. |
+| [Microsoft keyboard shortcuts](https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows) | Ctrl+N opens another window, Ctrl+R refreshes, Ctrl+D recycles, Ctrl+Plus fits columns, Ctrl+Shift+E reveals the current path, Alt+Shift+P toggles details, F11 toggles maximization. Ctrl+Shift+B toggles the sidebar and Ctrl+Shift+D toggles dual panes. |
+| [Windows Shell clipboard formats](https://learn.microsoft.com/en-us/windows/win32/shell/clipboard) | File selections use CF_HDROP and Preferred DropEffect. Paste rechecks the clipboard, asks before moving, and uses the app's normal transfer and undo system. Virtual items without filesystem paths are unsupported. |
+| [Advanced Query Syntax](https://learn.microsoft.com/en-us/windows/win32/search/-search-3x-advancedquerysyntax) and [Opus filter bar](https://docs.dopus.com/doku.php?id=basic_concepts:searching_and_filtering:filter_bar) | Press * to focus the filter. Enter searches recursively. Try `name:*.jpg -draft modified:30d`, `kind:document`, `ext:png,jpg` or `size:>10MB`. Save a query through the funnel menu. Escape clears it. The search uses the app's filesystem walker and a 5,000-result limit. Full Windows index queries, content search and Everything integration are absent. |
+| [Opus customization](https://docs.dopus.com/doku.php?id=customize) and [folder formats](https://docs.dopus.com/doku.php?id=basic_concepts:folder_options:folder_formats) | Customize selected toolbar buttons, app shortcuts, column widths, visible fields and order. Sorting, grouping and thumbnail size can be remembered by folder. Column choices are global. The status bar summarizes file types and space. Use the folder chevron to browse direct children. |
+| [GPSoftware overview](https://www.gpsoft.com.au/), [TechSpot feature listing](https://www.techspot.com/downloads/6949-directory-opus.html) and [PCWorld's earlier Opus review](https://www.pcworld.com/article/444587/directory-opus-11-review-the-premier-file-manager-for-power-users.html) | The interface keeps advanced tools in menus. Optional queuing serializes app transfers within one window. Hover previews show available JPEG EXIF fields from the first 128 KiB. The slideshow cycles through supported pictures in the visible list. |
+
+## Remaining differences
+
+There is no claim of complete Windows Explorer or Directory Opus parity. Native cloud account search and sync badges, shell-extension menus, built-in FTP/SFTP, administrator elevation, an archive-as-folder filesystem, scripting, global hotkeys, image conversion, exhaustive metadata editing and full two-way synchronization remain outside this build. No placeholder buttons were added for those services.
+
+## Verification
+
+Rust tests exercise actual temporary folders, transfer conflict handling, cancellation, duplicate detection, wildcard matching and nested destination rejection. Headless browser tests exercise the interface with a simulated Tauri bridge. Native Windows clipboard handoff, external drag-and-drop, WinRAR, shell integration, installation, and the complete WebView2 interaction path need a live Windows check.
