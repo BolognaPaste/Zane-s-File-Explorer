@@ -56,6 +56,14 @@
 .subfolders{display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--folder-ink);width:13px;flex:none;padding:0;height:18px;margin:0 -5px 0 -3px;cursor:pointer}
 .subfolders .i{width:12px;height:12px;stroke-width:2.5}
 .subfolders:hover{background:var(--ab)}
+.subfolders[aria-expanded=true] .i{transform:rotate(90deg)}
+.branch{margin-left:10px;padding-left:9px;border-left:1px solid var(--edge)}
+.branch .branch{margin-left:7px}
+.branch .branch-item{min-height:var(--rh);height:var(--rh);padding:0 4px;gap:6px;color:var(--folder-ink)}
+.branch .branch-item>.i{color:#ce922c}
+.branch-item .subfolders,.grid .branch-item .subfolders{position:static;width:16px;height:18px;margin:0 -4px 0 -3px}
+.branch-note{padding:4px 10px;color:var(--mu);font-size:12px;overflow-wrap:anywhere}
+.grid>.branch{grid-column:1/-1;padding-block:3px;background:var(--bg1)}
 .list:not(.grid) .row:not(.dir) .nm{padding-left:10px}
 #actions .opbtn:hover:not(:disabled){color:var(--act)}
 :root:not(.dual) [data-other]{display:none}

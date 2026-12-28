@@ -24,6 +24,12 @@ The starting point already had tabs, two panes, live folder updates, file previe
 | [Opus customization](https://docs.dopus.com/doku.php?id=customize) and [folder formats](https://docs.dopus.com/doku.php?id=basic_concepts:folder_options:folder_formats) | Customize selected toolbar buttons, app shortcuts, column widths, visible fields and order. Sorting, grouping and thumbnail size can be remembered by folder. Column choices are global. The status bar summarizes file types and space. Use the folder chevron to browse direct children. |
 | [GPSoftware overview](https://www.gpsoft.com.au/), [TechSpot feature listing](https://www.techspot.com/downloads/6949-directory-opus.html) and [PCWorld's earlier Opus review](https://www.pcworld.com/article/444587/directory-opus-11-review-the-premier-file-manager-for-power-users.html) | The interface keeps advanced tools in menus. Optional queuing serializes app transfers within one window. Hover previews show available JPEG EXIF fields from the first 128 KiB. The slideshow cycles through supported pictures in the visible list. |
 
+## Media thumbnails
+
+Automatic media view recognizes the standard media libraries and folders dominated by pictures, songs or videos. For an artist directory it samples up to five child folders and checks their first 64 entries for media. Explicit per-folder view choices take priority. Select **View → Large thumbnails** to override detection.
+
+The app checks local cover images, embedded track artwork and Windows thumbnail providers. It draws a CD case for album art, uses a video frame when available, and displays a labeled fallback when no cover or supported codec is available. Windows format support varies. Album scans check up to 512 direct entries and try up to three candidates of each media type. Artwork is never downloaded. The app caches previews in memory and only requests items near the visible portion of the grid. Use **Ctrl+R** after changing artwork.
+
 ## Remaining differences
 
 There is no claim of complete Windows Explorer or Directory Opus parity. Native cloud account search and sync badges, shell-extension menus, built-in FTP/SFTP, administrator elevation, an archive-as-folder filesystem, scripting, global hotkeys, image conversion, exhaustive metadata editing and full two-way synchronization remain outside this build. No placeholder buttons were added for those services.

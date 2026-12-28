@@ -1,3 +1,7 @@
 node_modules
 src-tauri/target
 src.zip
+.native-sdk/
+out/
+aqtinstall.log*
+*.7z

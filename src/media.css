@@ -1,0 +1,93 @@
+/* Use the available pane width for evenly spaced covers. Keep both label lines
+   and the image area stable while Windows loads thumbnails in the background. */
+.list.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,max(62px,calc(var(--ts) - 15px))),1fr));
+    gap:6px 3px;
+    padding:7px;
+    --art-size:calc(var(--ts) * .76);
+}
+.grid .gh,.grid .empty{grid-column:1/-1}
+.list.grid .row{
+    width:100%;
+    min-width:0;
+    height:calc(var(--art-size) + 65px);
+    padding:15px 4px 5px;
+    gap:8px;
+    border-radius:5px;
+    contain-intrinsic-size:auto var(--ts) auto calc(var(--art-size) + 65px);
+}
+.grid .row .th{
+    height:var(--art-size);
+    width:100%;
+    flex:none;
+    aspect-ratio:auto;
+    background:none;
+    overflow:visible;
+    pointer-events:none;
+}
+.grid .row .tx{font:12.5px/1.32 var(--ff);padding-inline:2px}
+.grid .dir .tx{color:var(--folder-ink)}
+.grid .subfolders{position:absolute;top:0;left:6px;width:16px;height:16px;margin:0;z-index:1}
+.grid .row:has(.ck) .subfolders{left:auto;right:4px}
+.grid .row .ck{top:3px;left:3px;z-index:1}
+.grid .row .th img,.media-art img,.media-art canvas{
+    display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+    object-fit:contain;box-shadow:none;pointer-events:none;
+}
+.media-art{
+    display:flex;align-items:center;justify-content:center;
+    height:100%;width:100%;position:relative;
+    border-radius:3px;overflow:hidden;flex:none;
+}
+.media-art.mini{width:16px;height:16px;border-radius:2px}
+.media-art:not(.mini)>.fi{width:55%;height:55%}
+.grid .media-art[data-kind=folder]{width:75%}
+.media-art[data-kind=aud]:not(.mini){
+    width:auto;max-width:100%;aspect-ratio:1.12;
+    padding:2px 2px 2px 10.2%;
+    background:linear-gradient(135deg,#334862,#46618a 52%,#263855);
+    color:#e4eeff;
+    box-shadow:0 1px 3px #0004,inset 0 0 0 1px #a6abb3;
+    border-radius:2px;
+}
+.media-art[data-kind=aud].has-art{background:#202327}
+.media-art[data-kind=aud]:not(.mini):before{
+    position:absolute;content:'';inset:1px auto 1px 1px;width:10%;
+    background:linear-gradient(90deg,#83868b,#282b31 12%,#454a51 22%,#34393c 66%,#15171a 83%,#95999d 96%);
+    border-right:1px solid #14191e;
+}
+.media-art[data-kind=aud]:not(.mini)>.fi{color:#d5e4fa}
+.media-art[data-kind=aud].has-art:not(.mini) img{object-fit:cover}
+.media-art[data-kind=vid]:not(.mini){
+    height:auto;max-height:100%;aspect-ratio:16/10;
+    background:linear-gradient(145deg,#374052,#121922);
+    color:#c6d9ed;
+}
+.media-art[data-kind=vid]:not(.mini):after{
+    position:absolute;content:'';bottom:6%;right:5%;width:15%;aspect-ratio:1;
+    border-radius:50%;background:#14181ecc;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,36% 26%,36% 74%,75% 50%,36% 26%,0 0);
+    filter:drop-shadow(0 0 1px white);
+}
+.media-art[data-kind=vid]>.fi{color:#b4c9e8}
+.media-art[data-kind=pic].has-art{filter:drop-shadow(0 1px 1px #0002)}
+.media-art[data-kind=pic]:not(.has-art,.mini){background:var(--bg1)}
+.media-art.mini.has-art img{object-fit:cover}
+.pvh .media-art{height:clamp(115px,19vw,270px);max-width:100%}
+.pvh .media-art[data-kind=vid]{height:auto}
+.infoBody .media-art{order:1;width:138px;height:124px;flex:none;align-self:flex-start}
+.infoBody .media-art[data-kind=vid]{height:86px}
+.infoBody .media-art[data-kind=aud]{padding-left:14px}
+.grid .row .ren{position:relative;z-index:2}
+.media-art.missing-art:not(.mini){
+    background:radial-gradient(ellipse at 76% 28%,#ffffff28,transparent 55%),
+        linear-gradient(135deg,hsl(var(--hue) 40% 42%),hsl(calc(var(--hue) + 32) 40% 18%));
+}
+.media-art.missing-art:not(.mini)>.fi{color:#fff;opacity:.85;width:43%;height:43%}
+.media-art.missing-art:not(.mini):after{
+    content:attr(data-format);position:absolute;inset:auto 0 5% 0;width:auto;
+    font:600 clamp(8px,1vw,11px) var(--ff);letter-spacing:.07em;text-align:center;
+    background:transparent;aspect-ratio:auto;clip-path:none;color:#fff;filter:none;
+}
+.media-art.missing-art[data-kind=aud]:after{padding-left:10%}

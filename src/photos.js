@@ -66,7 +66,13 @@ function showInfo(el,x,y){
         tip.style.top=(y+tip.offsetHeight+26>innerHeight?Math.max(6,y-tip.offsetHeight-10):y+20)+'px';
     };
     place();
-    if(!picture)return;
+    if(!picture){
+        if(r.dir||isMedia(r)){
+            tip.querySelector('.infoBody').insertAdjacentHTML('beforeend',tile(r));
+            previewArt(tip.querySelector('.media-art'),T,r);place();
+        }
+        return;
+    }
     const img=tip.querySelector('img');
     img.onload=()=>{fields.unshift(['Dimensions',img.naturalWidth+' × '+img.naturalHeight]);place()};
     img.onerror=()=>{img.hidden=true;place()};

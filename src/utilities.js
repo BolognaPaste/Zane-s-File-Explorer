@@ -172,7 +172,7 @@ KS.push(['Ctrl+N / Ctrl+R','New window / refresh'],['Ctrl+D','Move selection to 
 function extraKey(e,T,k,L,c,s,a){
     if(!c&&!a&&k==='F11')window.__TAURI__.window.getCurrentWindow().toggleMaximize().catch(toast);
     else if(c&&!s&&L==='n')newWindow(T.p);
-    else if(c&&L==='r'||k==='F5'&&(S.windowsKeys||!S.dual))reload();
+    else if(c&&L==='r'||k==='F5'&&(S.windowsKeys||!S.dual)){clearThumbnails();reload()}
     else if(k==='F6'&&(S.windowsKeys||!S.dual))cycleFocus(s);
     else if(c&&s&&L==='b')$('#bs').click();
     else if(c&&s&&L==='d')toggleDual();

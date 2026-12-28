@@ -13,6 +13,7 @@ The installer isn't code-signed, so Windows may show a SmartScreen warning. Clic
 ## Features
 
 - **Two panes with tabs.** Copy or move between them with F5 and F6, or drag and drop.
+- **Inline folder trees.** Click a folder arrow to expand or collapse subfolders beneath it. Click a child name to navigate, or middle-click it to open a background tab. In Details, Right and Left expand and collapse the focused folder.
 - **Fast.** Folders with tens of thousands of files open in a moment.
 - **Type to find.** Start typing to jump to a file, or filter the folder from the search box. Press Enter to search subfolders too.
 - **Rename in place** with F2, or rename many files at once with find and replace and numbering.
@@ -24,6 +25,7 @@ The installer isn't code-signed, so Windows may show a SmartScreen warning. Clic
 - **Appearance.** Light, dark, Windows system colors, and the original space theme. Right-click a column heading to customize Details view.
 - **Tabs.** Drag to reorder, or right-click a tab to rename, color, lock or save a group.
 - **Photo details.** Hover for a preview and available camera metadata, or choose Slideshow.
+- **Media grid.** Album folders, songs, pictures and videos display local artwork or previews. Media-heavy folders open as a grid automatically. Press **Ctrl+Shift+2** for large thumbnails, **Ctrl+Shift+6** for Details or use **View → Automatic media view** to restore detection.
 - **Tools.** Find duplicate files, review changes between two folders, save searches and organize references into collections.
 - **Clipboard.** Cut and copy file paths as Windows file selections. Enable the optional transfer queue in Settings.
 

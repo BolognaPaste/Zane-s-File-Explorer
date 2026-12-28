@@ -13,6 +13,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::fs;
 use tauri::Emitter;
 mod tools;
+mod thumbnails;
 
 type R<T> = Result<T, String>;
 
@@ -1257,7 +1258,8 @@ fn main() {
             list, places, pcinfo, copy, mv, recycle, rm, mkdir, rename, open_path, read_text, clip, show, openwith,
             term, apps, openapp, dup, newfile, link, zip, unzip, props, rar, sendto_list, sendto, search, conflicts, place,
             restore, watch, envx, cancel_job, tools::files_clip, tools::files_read,
-            tools::duplicates, tools::stop_search, tools::new_window, tools::checksum, tools::photo_header
+            tools::duplicates, tools::stop_search, tools::new_window, tools::checksum, tools::photo_header,
+            thumbnails::thumbnail, thumbnails::media_folders
         ])
         .run(tauri::generate_context!())
         .expect("error while running Zane's File Explorer");
