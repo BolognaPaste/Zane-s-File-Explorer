@@ -4,8 +4,8 @@
 
 # Zane’s File Explorer
 
-<a href="https://github.com/BolognaPaste/Zane-s-File-Explorer/releases/latest">
-  <img src="docs/images/download.svg" alt="Download the latest release for Windows x64" width="260" height="48">
+<a href="https://github.com/BolognaPaste/Zane-s-File-Explorer/releases/latest/download/ZanesExplorer-Setup-x64.exe">
+  <img src="docs/images/download.svg" alt="Download the latest Windows x64 installer (.exe)" width="260" height="48">
 </a>
 
 **Two folders. One window.**<br>
